@@ -1,5 +1,3 @@
-# Léčba
-
 Obrazovka oprav (`f` na přehledu nebo kartě, klávesa `3`). Ukáže všechny automaticky
 opravitelné nálezy vybraného repa a přesný náhled změn.
 
@@ -37,10 +35,10 @@ vyřazení commitnutého `.env` ze sledování a nastavení noreply e-mailu. Př
 v kapitole [[Kontroly|Kontroly]] (sloupec „oprava“).
 
 **Nikdy automaticky:** přepis historie (tajemství v historii, velké soubory), změny na
-hostingu a mazání čehokoli. U těchto nálezů dostaneš v [[diagnóze|Karta-repa]] ruční postup.
+hostingu a mazání čehokoli. U těchto nálezů dostaneš v [[diagnóze|Karta-repa-a-diagnóza]] ruční postup.
 
 ## Vlastní šablony
 
 Obsah generovaných souborů (`.gitignore`, `README`, pre-commit…) můžeš přizpůsobit vlastními
 šablonami ve složce `templates_dir` ([[Konfigurace|Konfigurace]]). Licenci pro opravu
-`license-missing` zvolíš v [[Nastavení|Nastaveni]] (MIT, ISC, BSD-2-Clause, Unlicense).
+`license-missing` zvolíš v [[Nastavení|Nastavení-a-export]] (MIT, ISC, BSD-2-Clause, Unlicense).

@@ -1,5 +1,3 @@
-# Bezpečnost
-
 repo-doctor pracuje s tvými repozitáři, často i s cizími naklonovanými projekty, a hledá
 v nich tajemství. Proto je navržený tak, aby nic nepokazil a nic neprozradil.
 
@@ -25,9 +23,9 @@ U všech těchto akcí je výchozí volba v potvrzovacím dialogu **Zrušit**.
 
 | akce | co přesně změní |
 |---|---|
-| [[Léčba|Lecba]] | commity v **nové větvi** `repo-doctor/fixes-<datum>`. Aktuální větev, index i pracovní soubory zůstanou beze změny |
-| [[Úklid|Uklid-a-synchronizace]] | jen složky ignorované gitem a duplicitní klony bez změn, **do koše**. Trvalé smazání jen s dvojím potvrzením |
-| [[Synchronizace|Uklid-a-synchronizace]] | jediná funkce, která mění pracovní soubory, a to **jen fast-forwardem** u čistých rep |
+| [[Léčba|Léčba]] | commity v **nové větvi** `repo-doctor/fixes-<datum>`. Aktuální větev, index i pracovní soubory zůstanou beze změny |
+| [[Úklid|Úklid-a-synchronizace]] | jen složky ignorované gitem a duplicitní klony bez změn, **do koše**. Trvalé smazání jen s dvojím potvrzením |
+| [[Synchronizace|Úklid-a-synchronizace]] | jediná funkce, která mění pracovní soubory, a to **jen fast-forwardem** u čistých rep |
 | Klonování, plánovaný sken | nová složka s klonem, uživatelský systemd timer |
 | Doinstalace nástrojů | systémové balíčky přes `sudo` viditelně v terminálu, `gitleaks` s ověřeným kontrolním součtem |
 | `repo-doctor update` | jen vlastní instalace z tarballu, a to až po ověření podpisu |
@@ -50,4 +48,4 @@ třeba při `git fetch`. repo-doctor to pro každé volání gitu neutralizuje:
 
 Tokeny hostingů se nikdy neukládají do `config.toml` ani nezobrazují. Bere se z klíčenky,
 proměnné prostředí nebo příkazu. Stačí tokeny jen pro čtení, viz
-[[Složky a hostingy|Slozky-a-hostingy]].
+[[Složky a hostingy|Složky-a-hostingy]].

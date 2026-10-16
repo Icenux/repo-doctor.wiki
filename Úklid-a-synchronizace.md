@@ -1,5 +1,3 @@
-# Úklid a synchronizace
-
 ## Úklid místa (`9`)
 
 Staré projekty často obsahují desítky GB složek, které jde kdykoli znovu vytvořit:

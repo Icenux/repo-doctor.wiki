@@ -1,5 +1,3 @@
-# Přehled a triáž
-
 Hlavní obrazovka (klávesa `1`). Místo obyčejného seznamu třídí repozitáře podle toho, jak
 naléhavě potřebují pozornost.
 
@@ -47,7 +45,7 @@ Panel skryješ klávesou `b`. Na úzkém terminálu (pod 100 sloupců) se skryje
 ## Náhled
 
 Dole se ukazují hlavní nálezy vybraného repa, takže nemusíš otevírat jeho kartu.
-`Enter` otevře [[kartu repa|Karta-repa]], `f` rovnou [[léčbu|Lecba]].
+`Enter` otevře [[kartu repa|Karta-repa-a-diagnóza]], `f` rovnou [[léčbu|Léčba]].
 
 ## Filtrování, řazení a seskupení
 
@@ -61,6 +59,6 @@ Dole se ukazují hlavní nálezy vybraného repa, takže nemusíš otevírat jeh
 
 ## Světlé téma
 
-Klávesa `t` přepne mezi tmavým a světlým tématem (trvale v [[Nastavení|Nastaveni]]).
+Klávesa `t` přepne mezi tmavým a světlým tématem (trvale v [[Nastavení|Nastavení-a-export]]).
 
 ![Přehled ve světlém tématu](images/prehled-svetle.png)

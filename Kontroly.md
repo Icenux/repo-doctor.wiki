@@ -1,12 +1,10 @@
-# Kontroly
+repo-doctor má 37 kontrol ve čtyřech kategoriích. Každý nález má závažnost: **▲ HIGH** (řeš hned), **◆ MED** (řeš brzy) a **● LOW** (drobnost). Závažnost určuje [[skóre a triážní pásmo|Přehled-a-triáž]].
 
-repo-doctor má 37 kontrol ve čtyřech kategoriích. Každý nález má závažnost: **▲ HIGH** (řeš hned), **◆ MED** (řeš brzy) a **● LOW** (drobnost). Závažnost určuje [[skóre a triážní pásmo|Prehled-a-triaz]].
-
-- **oprava ✓**: nález jde opravit automaticky na obrazovce [[Léčba|Lecba]],
+- **oprava ✓**: nález jde opravit automaticky na obrazovce [[Léčba|Léčba]],
 - **síť**: kontrola potřebuje internet (OSV.dev, registry balíčků). V offline režimu se přeskočí,
-- **hosting**: kontrola potřebuje připojený hosting ([[Složky a hostingy|Slozky-a-hostingy]]).
+- **hosting**: kontrola potřebuje připojený hosting ([[Složky a hostingy|Složky-a-hostingy]]).
 
-Kontroly jdou vypnout v [[Nastavení|Nastaveni]] nebo v konfiguraci (`[checks] disabled`). Celý popis kontroly vypíše `repo-doctor explain <id>`.
+Kontroly jdou vypnout v [[Nastavení|Nastavení-a-export]] nebo v konfiguraci (`[checks] disabled`). Celý popis kontroly vypíše `repo-doctor explain <id>`.
 
 ## Bezpečnost
 

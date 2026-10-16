@@ -1,5 +1,3 @@
-# Klávesové zkratky
-
 Ovládání je inspirované nástroji lazygit a k9s: všechno jde z klávesnice, myš je volitelná. Spodní lišta na každé obrazovce ukazuje nejdůležitější klávesy aktuální obrazovky.
 
 - `?` zobrazí nápovědu se všemi klávesami (generovanou ze stejných definic jako tato tabulka),

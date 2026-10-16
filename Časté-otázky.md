@@ -1,5 +1,3 @@
-# Časté otázky
-
 ### Příkaz `repo-doctor` se nenašel
 
 Instalace z tarballu dává příkaz do `~/.local/bin`. Přidej tuto složku do `PATH`, např. do
@@ -20,7 +18,7 @@ Doinstaluješ ho v **Nastavení › Volitelné nástroje** nebo příkazem
 ### Nález je falešný poplach (testovací klíč apod.)
 
 Na kartě repa vyber nález a stiskni `a`: přidá se do **allowlistu** s důvodem a přestane se
-zobrazovat. Odebrat ho jde v [[Nastavení|Nastaveni]] (`d`). Pro jedno repo můžeš použít
+zobrazovat. Odebrat ho jde v [[Nastavení|Nastavení-a-export]] (`d`). Pro jedno repo můžeš použít
 `.repo-doctor.toml`. V souborech funguje i komentář `repo-doctor:allow` (nebo `gitleaks:allow`)
 na řádku.
 
@@ -34,7 +32,7 @@ Zbytek skenu tím není ovlivněný.
 
 Ve výchozím stavu repo-doctor nešifrované spojení odmítne. Pokud je síť důvěryhodná (VPN),
 povol host v **Nastavení › Hosty s povoleným nešifrovaným http** nebo v `allow_http_hosts`.
-Viz [[Složky a hostingy|Slozky-a-hostingy]].
+Viz [[Složky a hostingy|Složky-a-hostingy]].
 
 ### Repo je v pásmu „NELZE ZKONTROLOVAT“
 
@@ -44,7 +42,7 @@ Git ho odmítl otevřít, nejčastěji proto, že složka patří jinému uživa
 ### Sken historie skončil nálezem `scan-incomplete`
 
 Velké repo nestihlo projít historii v časovém limitu. Zvyš `history_timeout_s`
-v [[Nastavení|Nastaveni]] (Limity) a spusť sken znovu (`r`).
+v [[Nastavení|Nastavení-a-export]] (Limity) a spusť sken znovu (`r`).
 
 ### Mám vlastní SSH wrapper a fetch nefunguje
 

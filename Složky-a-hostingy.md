@@ -1,5 +1,3 @@
-# Složky, hostingy a vzdálená repa
-
 ## Složky (`4`)
 
 Seznam sledovaných složek s repozitáři, uložený v `~/.config/repo-doctor/config.toml`.

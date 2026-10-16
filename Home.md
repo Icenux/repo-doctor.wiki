@@ -26,28 +26,28 @@ Funguje **úplně offline** a bez hostingů. Síťové kontroly jsou nadstavba, 
 ## Jak začít
 
 1. [[Instalace|Instalace]]: jeden balíček pro tvoji distribuci, nic dalšího.
-2. [[První spuštění|Prvni-spusteni]]: průvodce se zeptá na složky s repozitáři.
-3. [[Přehled a triáž|Prehled-a-triaz]]: jak číst hlavní obrazovku.
+2. [[První spuštění|První-spuštění]]: průvodce se zeptá na složky s repozitáři.
+3. [[Přehled a triáž|Přehled-a-triáž]]: jak číst hlavní obrazovku.
 
 ## Obsah příručky
 
-- **Začínáme:** [[Instalace|Instalace]] · [[První spuštění|Prvni-spusteni]]
+- **Začínáme:** [[Instalace|Instalace]] · [[První spuštění|První-spuštění]]
 - **Obrazovky:**
-  - [[Přehled a triáž|Prehled-a-triaz]]
-  - [[Karta repa a diagnóza|Karta-repa]]
-  - [[Léčba|Lecba]]
-  - [[Složky, hostingy a vzdálená repa|Slozky-a-hostingy]]
-  - [[Úklid a synchronizace|Uklid-a-synchronizace]]
-  - [[Nastavení a export|Nastaveni]]
+  - [[Přehled a triáž|Přehled-a-triáž]]
+  - [[Karta repa a diagnóza|Karta-repa-a-diagnóza]]
+  - [[Léčba|Léčba]]
+  - [[Složky, hostingy a vzdálená repa|Složky-a-hostingy]]
+  - [[Úklid a synchronizace|Úklid-a-synchronizace]]
+  - [[Nastavení a export|Nastavení-a-export]]
 - **Reference:**
   - [[Kontroly|Kontroly]]
-  - [[Klávesové zkratky|Klavesove-zkratky]]
-  - [[Příkazová řádka a CI|Prikazova-radka]]
+  - [[Klávesové zkratky|Klávesové-zkratky]]
+  - [[Příkazová řádka a CI|Příkazová-řádka-a-CI]]
   - [[Konfigurace|Konfigurace]]
-- **Automatizace:** [[Plánovaný sken a upozornění|Planovany-sken]] · [[MCP server|MCP-server]]
-- **Ostatní:** [[Bezpečnost|Bezpecnost]] · [[Časté otázky|Caste-otazky]]
+- **Automatizace:** [[Plánovaný sken a upozornění|Plánovaný-sken-a-upozornění]] · [[MCP server|MCP-server]]
+- **Ostatní:** [[Bezpečnost|Bezpečnost]] · [[Časté otázky|Časté-otázky]]
 
 > **Bezpečnost na první místě:** repo-doctor ve výchozím stavu jen čte. Nikdy nepushuje,
 > nepřepisuje historii, nemaže větve ani stashe a na hostingu nic nemění. Všechno, co by
 > něco změnilo, nejdřív ukáže a čeká na potvrzení (výchozí volba je vždy „Zrušit“).
-> Podrobnosti v kapitole [[Bezpečnost|Bezpecnost]].
+> Podrobnosti v kapitole [[Bezpečnost|Bezpečnost]].

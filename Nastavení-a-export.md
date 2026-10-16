@@ -1,5 +1,3 @@
-# Nastavení a export
-
 ## Nastavení (`7`)
 
 Všechno, co tu změníš, se hned uloží do `~/.config/repo-doctor/config.toml`. Ruční úpravy
@@ -9,7 +7,7 @@ souboru (včetně komentářů) zůstávají zachované.
 
 | sekce | co nastavuje |
 |---|---|
-| **Plánovaný sken** | pravidelný sken na pozadí (týdně/denně v zadaný čas), tlačítka Zapnout, Vypnout a Test upozornění. Viz [[Plánovaný sken|Planovany-sken]] |
+| **Plánovaný sken** | pravidelný sken na pozadí (týdně/denně v zadaný čas), tlačítka Zapnout, Vypnout a Test upozornění. Viz [[Plánovaný sken|Plánovaný-sken-a-upozornění]] |
 | **Vzhled** | tmavé / světlé téma |
 | **Editor** | čím otevírat soubory (`o`), prázdné = `$VISUAL` / `$EDITOR` |
 | **Práh pro exit kód CLI** | od jaké závažnosti končí `repo-doctor scan` kódem 1 (pro CI) |
@@ -42,4 +40,4 @@ Tajemství jsou v reportu vždy maskovaná.
 ![Export reportu](images/export.png)
 
 Totéž z příkazové řádky: `repo-doctor scan --report md|json|html -o soubor`
-(viz [[Příkazová řádka|Prikazova-radka]]).
+(viz [[Příkazová řádka|Příkazová-řádka-a-CI]]).

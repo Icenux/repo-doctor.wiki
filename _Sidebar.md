@@ -2,26 +2,26 @@
 
 **Začínáme**
 - [[Instalace|Instalace]]
-- [[První spuštění|Prvni-spusteni]]
+- [[První spuštění|První-spuštění]]
 
 **Obrazovky**
-- [[Přehled a triáž|Prehled-a-triaz]]
-- [[Karta repa a diagnóza|Karta-repa]]
-- [[Léčba|Lecba]]
-- [[Složky a hostingy|Slozky-a-hostingy]]
-- [[Úklid a synchronizace|Uklid-a-synchronizace]]
-- [[Nastavení a export|Nastaveni]]
+- [[Přehled a triáž|Přehled-a-triáž]]
+- [[Karta repa a diagnóza|Karta-repa-a-diagnóza]]
+- [[Léčba|Léčba]]
+- [[Složky a hostingy|Složky-a-hostingy]]
+- [[Úklid a synchronizace|Úklid-a-synchronizace]]
+- [[Nastavení a export|Nastavení-a-export]]
 
 **Reference**
 - [[Kontroly|Kontroly]]
-- [[Klávesové zkratky|Klavesove-zkratky]]
-- [[Příkazová řádka a CI|Prikazova-radka]]
+- [[Klávesové zkratky|Klávesové-zkratky]]
+- [[Příkazová řádka a CI|Příkazová-řádka-a-CI]]
 - [[Konfigurace|Konfigurace]]
 
 **Automatizace**
-- [[Plánovaný sken|Planovany-sken]]
+- [[Plánovaný sken|Plánovaný-sken-a-upozornění]]
 - [[MCP server|MCP-server]]
 
 **Ostatní**
-- [[Bezpečnost|Bezpecnost]]
-- [[Časté otázky|Caste-otazky]]
+- [[Bezpečnost|Bezpečnost]]
+- [[Časté otázky|Časté-otázky]]

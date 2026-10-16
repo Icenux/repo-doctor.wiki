@@ -1,5 +1,3 @@
-# Příkazová řádka a CI
-
 Bez argumentů (nebo jen se složkami) spustí `repo-doctor` aplikaci v terminálu. Podpříkazy
 fungují bez TUI, takže se hodí pro skripty a CI. **CLI repozitáře nikdy nemění**, opravy jsou
 jen v aplikaci (výjimkou jsou `clean --apply` a `sync --apply`, které o změnu výslovně žádají).

@@ -1,7 +1,5 @@
-# Konfigurace
-
-Většinu věcí nastavíš v aplikaci ([[Složky|Slozky-a-hostingy]], [[Hostingy|Slozky-a-hostingy]],
-[[Nastavení|Nastaveni]]). Všechno se ukládá do jednoho souboru, který můžeš upravovat
+Většinu věcí nastavíš v aplikaci ([[Složky|Složky-a-hostingy]], [[Hostingy|Složky-a-hostingy]],
+[[Nastavení|Nastavení-a-export]]). Všechno se ukládá do jednoho souboru, který můžeš upravovat
 i ručně. Komentáře a ruční úpravy aplikace zachová.
 
 | co | kde |

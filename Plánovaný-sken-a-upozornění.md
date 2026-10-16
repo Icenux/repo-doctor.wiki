@@ -1,5 +1,3 @@
-# Plánovaný sken a upozornění
-
 repo-doctor může repozitáře kontrolovat sám na pozadí a upozornit tě, když se objeví
 něco nového.
 

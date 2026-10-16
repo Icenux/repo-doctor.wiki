@@ -1,5 +1,3 @@
-# MCP server pro AI asistenty
-
 `repo-doctor mcp` spustí [MCP](https://modelcontextprotocol.io) server (přes stdio). AI
 asistent, např. Claude, se pak může ptát na stav tvých repozitářů: „která repa mají
 tajemství v historii?“, „co je špatně s projektem X?“.

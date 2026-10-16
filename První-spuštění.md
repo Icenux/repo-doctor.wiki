@@ -1,5 +1,3 @@
-# První spuštění
-
 ```sh
 repo-doctor                 # aplikace nad složkami z konfigurace
 repo-doctor ~/projekty      # jednorázově jiné složky (nic se neukládá)
@@ -17,7 +15,7 @@ Když ještě nemáš konfiguraci, otevře se **průvodce prvním spuštěním**
 2. **Hloubka prohledávání:** průvodce navrhne, jak hluboko pod složkou repa hledat, podle
    toho, kde je opravdu našel. Návrh můžeš upravit.
 3. **Git hosting (volitelné):** `Ctrl+N` přidá připojení ke GitHubu, Gitea, Forgejo nebo
-   GitLabu. Připojení je **jen pro čtení**, viz [[Složky a hostingy|Slozky-a-hostingy]].
+   GitLabu. Připojení je **jen pro čtení**, viz [[Složky a hostingy|Složky-a-hostingy]].
    Tento krok můžeš klidně přeskočit a hosting přidat později.
 
 `Ctrl+S` konfiguraci uloží (do `~/.config/repo-doctor/config.toml`) a spustí první sken.
@@ -42,4 +40,4 @@ Když ještě nemáš konfiguraci, otevře se **průvodce prvním spuštěním**
 - `t` přepne světlé a tmavé téma.
 - `?` zobrazí nápovědu ke klávesám, `Ctrl+P` příkazovou paletu.
 
-Pokračuj kapitolou [[Přehled a triáž|Prehled-a-triaz]].
+Pokračuj kapitolou [[Přehled a triáž|Přehled-a-triáž]].

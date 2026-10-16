@@ -1,5 +1,3 @@
-# Instalace
-
 repo-doctor je samostatná aplikace pro Linux (x86_64). Má v sobě všechno, co potřebuje,
 takže nemusíš řešit Python ani žádné další prostředí. Stačí mít nainstalovaný **git**.
 
@@ -39,7 +37,7 @@ repo-doctor --version
 repo-doctor checks          # seznam všech kontrol
 ```
 
-Pak pokračuj kapitolou [[První spuštění|Prvni-spusteni]].
+Pak pokračuj kapitolou [[První spuštění|První-spuštění]].
 
 ## Volitelné nástroje
 
@@ -64,7 +62,7 @@ doinstaluje:
   z oficiálního vydání do `~/.local/share/repo-doctor/tools` a ověří se proti kontrolnímu
   součtu zapsanému přímo v repo-doctoru.
 - Klíčenku aplikace neinstaluje, protože musí běžet v přihlášené relaci. Bez ní můžeš tokeny
-  předávat přes proměnnou prostředí nebo příkaz (viz [[Složky a hostingy|Slozky-a-hostingy]]).
+  předávat přes proměnnou prostředí nebo příkaz (viz [[Složky a hostingy|Složky-a-hostingy]]).
 
 ![Volitelné nástroje v Nastavení](images/nastroje.png)
 

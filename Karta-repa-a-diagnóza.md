@@ -1,5 +1,3 @@
-# Karta repa a diagnóza
-
 Na přehledu vyber repo a stiskni `Enter` (nebo klávesu `2`). Karta ukazuje vše o jednom
 repozitáři.
 
@@ -15,7 +13,7 @@ ochrana výchozí větve, počet bezpečnostních alertů a otevřených PR.
 
 Vlevo jsou nálezy seskupené podle kategorií: **Bezpečnost**, **Hosting**, **Údržba**,
 **Stav gitu**. Symbol před názvem udává závažnost (▲ HIGH, ◆ MED, ● LOW). Značka `√`
-znamená, že nález jde opravit automaticky na obrazovce [[Léčba|Lecba]].
+znamená, že nález jde opravit automaticky na obrazovce [[Léčba|Léčba]].
 
 ## Diagnóza
 
@@ -35,8 +33,8 @@ historie), aplikace výslovně označí. Takové rozhodnutí je vždy na tobě.
 
 | klávesa | akce |
 |---|---|
-| `f` | [[léčba|Lecba]] opravitelných nálezů |
-| `a` | přidat nález do **allowlistu**: skryje ho (např. testovací fixtura), odebrat jde v [[Nastavení|Nastaveni]] |
+| `f` | [[léčba|Léčba]] opravitelných nálezů |
+| `a` | přidat nález do **allowlistu**: skryje ho (např. testovací fixtura), odebrat jde v [[Nastavení|Nastavení-a-export]] |
 | `o` | otevřít soubor v editoru (`$VISUAL` / `$EDITOR` nebo nastavený editor) |
 | `w` | otevřít repo na webu hostingu |
 | `y` | kopírovat cestu do schránky |
