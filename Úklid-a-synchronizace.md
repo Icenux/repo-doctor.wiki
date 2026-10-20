@@ -1,4 +1,4 @@
-## Úklid místa (`9`)
+## Úklid místa (`6`)
 
 Staré projekty často obsahují desítky GB složek, které jde kdykoli znovu vytvořit:
 `node_modules`, `.venv`, `target`, `dist`, `build`… Obrazovka Úklid je najde a uvolní místo.
@@ -20,7 +20,7 @@ repo-doctor clean ~/projekty            # jen náhled
 repo-doctor clean ~/projekty --apply    # přesun do koše
 ```
 
-## Synchronizace (`0`)
+## Synchronizace (`7`)
 
 Přehled, která repa jsou **pozadu**, **napřed** nebo **rozdělená** vůči remotu, a možnost
 je bezpečně dohnat.

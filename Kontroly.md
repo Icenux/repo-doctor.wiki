@@ -292,7 +292,7 @@ Závislosti a build výstupy starých projektů zabírají často desítky GB, p
 
 **Postup:**
 
-1. Otevři obrazovku **Úklid** (`9`): tabulka rep s místem k uvolnění, předvybraná jsou neaktivní repa bez změn. Mezerníkem upravíš výběr, Enter po potvrzení přesune složky **do koše** (freedesktop Trash – jde je obnovit). Trvalé smazání (`D`) chce dvě potvrzení.
+1. Otevři obrazovku **Úklid** (`6`): tabulka rep s místem k uvolnění, předvybraná jsou neaktivní repa bez změn. Mezerníkem upravíš výběr, Enter po potvrzení přesune složky **do koše** (freedesktop Trash – jde je obnovit). Trvalé smazání (`D`) chce dvě potvrzení.
 2. Nebo z příkazové řádky: `repo-doctor clean` (jen náhled) a `repo-doctor clean --apply` (do koše). `--all` přidá i aktivní repa, `--include-dirty` repa s necommitnutými změnami, `--duplicates` celé duplicitní klony bez změn.
 3. repo-doctor nikdy nesmaže nic sledovaného gitem, nic mimo repozitář, složku, ve které běží proces (Linux `/proc`), ani nic v repu cizího vlastníka. Před smazáním vše znovu ověří.
 
@@ -494,7 +494,7 @@ Dva klony téhož repa se rozjedou: změny v jednom chybí v druhém, snadno upr
 **Postup:**
 
 1. Porovnej klony (`git -C <cesta> log --oneline -5`, `git status`) a zbytek práce přenes do hlavního klonu (push/pull, nebo `git fetch ../jiny-klon`).
-2. Klon bez necommitnutých a nepushnutých změn smaž – repo-doctor ho sám nemaže; na obrazovce **Úklid** (`9`) ho po potvrzení přesune do koše.
+2. Klon bez necommitnutých a nepushnutých změn smaž – repo-doctor ho sám nemaže; na obrazovce **Úklid** (`6`) ho po potvrzení přesune do koše.
 3. Na přehledu pomůže seskupení podle remotu (`alt+g`).
 
 ### no-remote

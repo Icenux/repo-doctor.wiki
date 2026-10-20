@@ -14,7 +14,7 @@ Zkratky jdou přemapovat v `config.toml`:
 ```toml
 [keys]
 scan_all = "F5"
-detail_fix = "ctrl+f"
+open_fix = "ctrl+f"
 ```
 
 Neplatné nebo kolidující mapování se při startu nahlásí srozumitelnou chybou (`repo-doctor config validate` ho ověří předem). Identifikátory akcí najdeš v nápovědě a v [README](https://github.com/Luquas95/repo-doctor#klávesové-zkratky).
@@ -27,16 +27,13 @@ Neplatné nebo kolidující mapování se při startu nahlásí srozumitelnou ch
 |---|---|
 | `?` | nápověda |
 | `ctrl+p` | příkazová paleta |
-| `1` | přehled |
-| `2` | karta repa |
-| `3` | léčba |
-| `4` | složky |
-| `5` | hostingy |
-| `6` | vzdálená repa |
-| `7` | nastavení |
-| `8` | export |
-| `9` | úklid místa |
-| `0` | synchronizace |
+| `1` | složky |
+| `2` | hostingy |
+| `3` | vzdálená repa |
+| `4` | nastavení |
+| `5` | export |
+| `6` | úklid místa |
+| `7` | synchronizace |
 | `/` | hledat |
 | `R` | sken |
 | `r` | sken repa |

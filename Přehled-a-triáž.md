@@ -1,4 +1,4 @@
-Hlavní obrazovka (klávesa `1`). Místo obyčejného seznamu třídí repozitáře podle toho, jak
+Hlavní obrazovka, otevře se po spuštění a z ostatních obrazovek se na ni vrátíš klávesou `q` nebo `Esc`. Místo obyčejného seznamu třídí repozitáře podle toho, jak
 naléhavě potřebují pozornost.
 
 ![Přehled – triáž](images/prehled.png)

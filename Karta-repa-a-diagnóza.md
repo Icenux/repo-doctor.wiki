@@ -1,4 +1,4 @@
-Na přehledu vyber repo a stiskni `Enter` (nebo klávesu `2`). Karta ukazuje vše o jednom
+Na přehledu vyber repo a stiskni `Enter`. Karta ukazuje vše o jednom
 repozitáři.
 
 ![Karta repa](images/karta.png)

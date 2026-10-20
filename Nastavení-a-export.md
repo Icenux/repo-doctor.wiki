@@ -1,4 +1,4 @@
-## Nastavení (`7`)
+## Nastavení (`4`)
 
 Všechno, co tu změníš, se hned uloží do `~/.config/repo-doctor/config.toml`. Ruční úpravy
 souboru (včetně komentářů) zůstávají zachované.
@@ -28,7 +28,7 @@ doplní. Podrobnosti v kapitole [[Instalace|Instalace]].
 
 ![Volitelné nástroje](images/nastroje.png)
 
-## Export reportu (`8`)
+## Export reportu (`5`)
 
 Uloží výsledky posledního skenu do souboru:
 

@@ -1,4 +1,4 @@
-## Složky (`4`)
+## Složky (`1`)
 
 Seznam sledovaných složek s repozitáři, uložený v `~/.config/repo-doctor/config.toml`.
 
@@ -20,7 +20,7 @@ Jak se repa hledají:
 - symlinky se nenásledují, pokud to u složky nepovolíš (`follow_symlinks = true`),
 - stejné repo dostupné dvěma cestami se započítá jednou.
 
-## Hostingy (`5`)
+## Hostingy (`2`)
 
 Připojení ke GitHubu, Gitea, Forgejo nebo GitLabu je volitelné a **jen pro čtení**:
 repo-doctor na hostingu nic nemění. Díky němu ale zjistí, jestli je repo veřejné, jestli
@@ -79,7 +79,7 @@ clone_protocol = "ssh"
 - Když je hosting nedostupný (třeba vypnutý Tailscale), nic se nezablokuje. Kontroly
   hostingu se jen označí jako nedostupné.
 
-## Vzdálená repa (`6`)
+## Vzdálená repa (`3`)
 
 Repozitáře na připojených hostinzích, které **nemáš naklonované** lokálně. `v` přepne na
 opačný pohled: lokální repa bez remote nebo s remotem, který hosting nezná.

@@ -1,4 +1,4 @@
-Obrazovka oprav (`f` na přehledu nebo kartě, klávesa `3`). Ukáže všechny automaticky
+Obrazovka oprav (`f` na přehledu nebo v kartě repa). Ukáže všechny automaticky
 opravitelné nálezy vybraného repa a přesný náhled změn.
 
 ![Léčba – výběr oprav a náhled změn](images/lecba.png)

@@ -3,7 +3,7 @@ něco nového.
 
 ## Zapnutí
 
-V aplikaci: **Nastavení** (`7`) › **Plánovaný sken**, zvol týdně nebo denně a čas
+V aplikaci: **Nastavení** (`4`) › **Plánovaný sken**, zvol týdně nebo denně a čas
 a stiskni **Zapnout**. Z příkazové řádky:
 
 ```sh
