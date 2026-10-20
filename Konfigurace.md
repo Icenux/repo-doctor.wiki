@@ -81,6 +81,7 @@ check = true                  # upozornění na novou verzi
 
 [ui]
 theme = "dark"                # dark | light
+scan_on_start = false         # true = po spuštění aplikace rovnou skenovat
 editor = "nvim"
 
 [keys]                        # vlastní klávesové zkratky

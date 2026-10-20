@@ -8,6 +8,7 @@ souboru (včetně komentářů) zůstávají zachované.
 | sekce | co nastavuje |
 |---|---|
 | **Plánovaný sken** | pravidelný sken na pozadí (týdně/denně v zadaný čas), tlačítka Zapnout, Vypnout a Test upozornění. Viz [[Plánovaný sken|Plánovaný-sken-a-upozornění]] |
+| **Sken po spuštění aplikace** | vypnutý = aplikace ukáže výsledky posledního skenu, zapnutý = po spuštění rovnou skenuje |
 | **Vzhled** | tmavé / světlé téma |
 | **Editor** | čím otevírat soubory (`o`), prázdné = `$VISUAL` / `$EDITOR` |
 | **Práh pro exit kód CLI** | od jaké závažnosti končí `repo-doctor scan` kódem 1 (pro CI) |

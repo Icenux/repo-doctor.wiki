@@ -44,8 +44,8 @@ Neplatné nebo kolidující mapování se při startu nahlásí srozumitelnou ch
 | `x` | zrušit sken |
 | `O` | offline režim |
 | `t` | světlé / tmavé téma |
-| `q` | zpět / konec |
-| `ctrl+c` | okamžitý konec |
+| `q` | zpět |
+| `ctrl+q` | konec (zastaví i běžící sken) |
 
 **Pohyb**
 

@@ -28,7 +28,9 @@ Když ještě nemáš konfiguraci, otevře se **průvodce prvním spuštěním**
 - Průběh vidíš v horním panelu (`sken ████░░ 31/38 › scraper · secrets-history`).
   Sken zrušíš klávesou `x`.
 - Výsledek se uloží. Při dalším spuštění se aplikace **otevře okamžitě s výsledky posledního
-  skenu** a nový sken běží na pozadí.
+  skenu**. Nový sken spustíš klávesou `R`. Pokud chceš, aby se skenovalo pokaždé po spuštění,
+  zapni v [[Nastavení|Nastavení-a-export]] volbu **Sken po spuštění aplikace**.
+- `Ctrl+Q` aplikaci ukončí. Běžící sken se přitom zastaví, nic dál neběží na pozadí.
 
 ## Další užitečné kroky
 
