@@ -51,9 +51,44 @@ SSH příkaz se bere z `GIT_SSH_COMMAND` nebo z globálního `core.sshCommand`.
 
 ### Jak repo-doctor pozná, že je nová verze?
 
-Jednou denně se zeptá GitHub Releases (ne v offline režimu). Balíčky `.deb`/`.rpm` se
+Jednou denně se zeptá GitHub Releases (ne v offline režimu, vypnout jde `[updates] check = false`). Balíčky `.deb`/`.rpm` se
 aktualizují se systémem, tarball příkazem `repo-doctor update`. Viz [[Instalace|Instalace]].
+
+### Kde je světlé téma / klávesa `t`?
+
+Zrušily se. Aplikace má jediné téma (černé pozadí, zelené obrysy a texty). Klíče `ui.theme` a
+`ui.show_sidebar` ve starých konfiguracích se ignorují. Levý panel přehledu se na úzkém terminálu
+(pod 100 sloupců) skryje sám, klávesa `b` ho už nepřepíná (`b` na kartě repa exportuje SBOM).
+
+### Kde jsou skupiny KRITICKÉ / SLEDOVAT / BEZ TEPU / ZDRAVÉ?
+
+Přehled teď seskupuje repa podle nejzávažnějšího nálezu: **HIGH / MED / LOW / BEZ NÁLEZŮ**
+(a **NELZE ZKONTROLOVAT**). „Tep“ je jen sloupec a údaj v hlavičce. V JSON reportu má
+`repos[].band` nové hodnoty a `schema_version` je 2, viz [[Přehled a triáž|Přehled-a-triáž]].
+
+### Merge se nenabízí / workflow se zastavilo
+
+Merge na hostingu jde jen po doběhnuté **zelené** CI a když hosting hlásí `mergeable`. Důvod, proč
+zatím nejde, píše stránka [[Odeslání oprav|Odeslání-oprav]]. Workflow **Vyléčit a dotáhnout** se
+zastaví při selhání CI, když se CI do 90 s nespustí (nikdy nemerguje naslepo), při konfliktu nebo
+odmítnutí hostingu. Větev i PR zůstanou, na stránce Odeslání naváže `A`. Chybí-li token
+s právem zápisu, workflow se zastaví ještě před vytvořením větve.
+
+### Přehled nebo MCP „nevidí“ repo mimo sledované složky
+
+MCP server vidí jen sledované složky (`[mcp] restrict_to_roots = true`). Dřívější chování
+vrátíš nastavením `false`, viz [[MCP server|MCP-server]].
+
+### Potřebuju `uv` nebo `npm`, aby opravy fungovaly?
+
+Ne. Opravy píše repo-doctor sám, včetně přepisu zranitelných závislostí v `uv.lock` a
+`package-lock.json` z dat PyPI a npm registru. Stačí `git`.
+
+### Jak přepnu jazyk (čeština / angličtina)?
+
+V **Nastavení › Jazyk / Language** (platí po restartu), jednorázově `--lang cs|en` nebo proměnnou
+`REPO_DOCTOR_LANG`. Výchozí je podle systému (`cs_*` = česky, jinak anglicky).
 
 ### Kde nahlásit chybu nebo navrhnout vylepšení?
 
-V [issues na GitHubu](https://github.com/Luquas95/repo-doctor/issues).
+V [issues na GitHubu](https://github.com/Icenux/repo-doctor/issues).

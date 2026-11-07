@@ -22,9 +22,11 @@ Jak se repa hledají:
 
 ## Hostingy (`2`)
 
-Připojení ke GitHubu, Gitea, Forgejo nebo GitLabu je volitelné a **jen pro čtení**:
-repo-doctor na hostingu nic nemění. Díky němu ale zjistí, jestli je repo veřejné, jestli
-selhává CI, otevřené bezpečnostní alerty, neaktivní PR a další ([[kontroly typu Hosting|Kontroly]]).
+Připojení ke GitHubu, Gitea, Forgejo nebo GitLabu je volitelné. Sken, karta repa a reporty z hostingu
+jen **čtou**, takže stačí token jen pro čtení. Díky němu repo-doctor zjistí, jestli je repo
+veřejné, jestli selhává CI, otevřené bezpečnostní alerty, neaktivní PR a další
+([[kontroly typu Hosting|Kontroly]]). Jediné, co na hostingu něco zapíše (PR/MR a merge), je
+[[Odeslání oprav|Odeslání-oprav]] po tvém potvrzení.
 
 ![Hostingy](images/hostingy.png)
 
@@ -48,13 +50,18 @@ jeden z těchto:
 | proměnná prostředí | `token_env = "FORGEJO_TOKEN"` |
 | příkaz (výstup se nikam neloguje) | `token_cmd = "pass show git/forgejo"` |
 
-Stačí tokeny **jen pro čtení**:
+Pro skenování stačí tokeny **jen pro čtení**:
 
-| hosting | minimální token |
+| hosting | minimální token (čtení) |
 |---|---|
 | GitHub | fine-grained token, read-only: *Metadata*, *Contents*, *Actions*, *Dependabot alerts*, *Secret scanning alerts* |
 | Gitea / Forgejo | scopes `read:repository`, `read:user`, `read:issue` |
 | GitLab | `read_api` (+ `read_repository` pro HTTPS klon) |
+
+Chceš-li přes [[Odeslání oprav|Odeslání-oprav]] otevírat PR/MR a mergovat, token potřebuje navíc
+právo zápisu (GitHub *Contents* + *Pull requests* read & write, Gitea/Forgejo `write:repository`
+a `write:issue`, GitLab `api`). Samotný push jde přes tvůj SSH klíč nebo credential helper, ne
+přes tyto tokeny. `repo-doctor forges test` varuje před zbytečně širokým oprávněním.
 
 ### Self-hosted Forgejo / Gitea (např. za Tailscale)
 
@@ -73,9 +80,14 @@ clone_protocol = "ssh"
   jde nastavit, ale aplikace před ním varuje.
 - **Server jen na `http://`** (šifrování zajišťuje VPN): repo-doctor `http` ve výchozím stavu
   odmítne. Host musíš povolit výslovně v `allow_http_hosts` (hostname, `*.domena`, IP nebo
-  síť CIDR, bez portu), viz [[Konfigurace|Konfigurace]].
-- SSH remoty (`ssh://git@host:2222/…`) se k hostingu přiřadí podle hostname. Fungují
-  i aliasy z `~/.ssh/config`.
+  síť CIDR, bez portu), viz [[Konfigurace|Konfigurace]]. Hosting s takovým hostem je na
+  obrazovce Hostingy označený „nešifrované spojení, povoleno v allow_http_hosts“. Povolení
+  nabídne průvodce prvním spuštěním i dialogy *Přidat hosting* a *Upravit hosting* přímo na místě
+  (s vysvětlením rizika), nebo ho zapíšeš v **Nastavení** (`4`) do pole *Hosty s povoleným
+  nešifrovaným http*. Repo si `http` samo povolit nemůže (`.repo-doctor.toml` tuto volbu nezná).
+- SSH remoty (`ssh://git@host:2222/…`) se k hostingu přiřadí podle hostname (SSH port se
+  může lišit od webového). Fungují i aliasy z `~/.ssh/config`. SSH příkaz se bere z
+  `GIT_SSH_COMMAND`, jinak z globálního `core.sshCommand`.
 - Když je hosting nedostupný (třeba vypnutý Tailscale), nic se nezablokuje. Kontroly
   hostingu se jen označí jako nedostupné.
 

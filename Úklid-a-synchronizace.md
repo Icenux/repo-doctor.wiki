@@ -16,9 +16,13 @@ Staré projekty často obsahují desítky GB složek, které jde kdykoli znovu v
 Z příkazové řádky:
 
 ```sh
-repo-doctor clean ~/projekty            # jen náhled
+repo-doctor clean ~/projekty            # jen náhled (--dry-run je výchozí)
 repo-doctor clean ~/projekty --apply    # přesun do koše
+repo-doctor clean --all --duplicates    # i aktivní repa a duplicitní klony bez změn
 ```
+
+Další volby: `--include-dirty` (i repa s necommitnutými změnami), `--depth N` (hloubka hledání
+v zadaných složkách). Nikdy se nemaže nic sledovaného gitem ani repo cizího vlastníka.
 
 ## Synchronizace (`7`)
 
@@ -33,10 +37,12 @@ je bezpečně dohnat.
   rebase ani reset.
 - Repo se dožene, jen když je čisté (bez necommitnutých změn) a na sledované větvi.
   Rozdělenou historii musíš vyřešit ručně. Těsně před provedením se stav ověří znovu.
+- Hodí se i po mergi opravy na hostingu ([[Odeslání oprav|Odeslání-oprav]]): změny z hostingu
+  stáhneš sem.
 
 Z příkazové řádky:
 
 ```sh
-repo-doctor sync ~/projekty --fetch     # náhled po stažení novinek
+repo-doctor sync ~/projekty --fetch     # náhled po stažení novinek (bez --apply se nic nemění)
 repo-doctor sync ~/projekty --apply     # dohnat fast-forwardem
 ```

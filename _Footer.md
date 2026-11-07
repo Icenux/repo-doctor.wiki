@@ -1,1 +1,1 @@
-repo-doctor · [repozitář](https://github.com/Luquas95/repo-doctor) · [vydání](https://github.com/Luquas95/repo-doctor/releases) · [nahlásit chybu](https://github.com/Luquas95/repo-doctor/issues) · screenshoty ukazují smyšlená ukázková data
+repo-doctor · [repozitář](https://github.com/Icenux/repo-doctor) · [vydání](https://github.com/Icenux/repo-doctor/releases) · [nahlásit chybu](https://github.com/Icenux/repo-doctor/issues) · screenshoty ukazují smyšlená ukázková data

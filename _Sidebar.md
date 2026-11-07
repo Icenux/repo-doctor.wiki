@@ -8,9 +8,11 @@
 - [[Přehled a triáž|Přehled-a-triáž]]
 - [[Karta repa a diagnóza|Karta-repa-a-diagnóza]]
 - [[Léčba|Léčba]]
+- [[Odeslání oprav|Odeslání-oprav]]
 - [[Složky a hostingy|Složky-a-hostingy]]
 - [[Úklid a synchronizace|Úklid-a-synchronizace]]
 - [[Nastavení a export|Nastavení-a-export]]
+- [[Nástroje|Nástroje]]
 
 **Reference**
 - [[Kontroly|Kontroly]]
