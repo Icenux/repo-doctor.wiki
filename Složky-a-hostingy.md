@@ -54,9 +54,11 @@ Pro skenování stačí tokeny **jen pro čtení**:
 
 | hosting | minimální token (čtení) |
 |---|---|
-| GitHub | fine-grained token, read-only: *Metadata*, *Contents*, *Actions*, *Dependabot alerts*, *Secret scanning alerts* |
+| GitHub | fine-grained token, read-only: *Metadata*, *Contents*, *Actions*, *Commit statuses*, *Dependabot alerts*, *Secret scanning alerts*, *Code scanning alerts* |
 | Gitea / Forgejo | scopes `read:repository`, `read:user`, `read:issue` |
 | GitLab | `read_api` (+ `read_repository` pro HTTPS klon) |
+
+**Stav CI na GitHubu:** fine-grained token rozhraní check-runs nepřečte nikdy (GitHub ho dovolí jen GitHub Apps). repo-doctor proto stav CI u PR čte z běhů Actions (oprávnění *Actions*) a z commit statusů jiných CI služeb (*Commit statuses*). Bez práva *Actions* zůstane stav CI neznámý a [[Odeslání oprav|Odeslání-oprav]] merge nenabídne – `repo-doctor forges test` na to upozorní.
 
 Chceš-li přes [[Odeslání oprav|Odeslání-oprav]] otevírat PR/MR a mergovat, token potřebuje navíc
 právo zápisu (GitHub *Contents* + *Pull requests* read & write, Gitea/Forgejo `write:repository`
