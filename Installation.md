@@ -19,7 +19,7 @@ curl -fLO "https://github.com/Icenux/repo-doctor/releases/download/$ver/repo-doc
 sudo pacman -U --noconfirm "./repo-doctor-$ver-1-x86_64.pkg.tar.zst"
 ```
 
-The first command makes sure `git` is installed. The second one asks GitHub for the tag of the latest release (for example `0.4.11`, tags have no `v`). `pacman -U` installs the package `repo-doctor`; `--noconfirm` answers its question `Proceed with installation? [Y/n]` for you (leave it out to answer `Y` yourself).
+The first command makes sure `git` is installed. The second one asks GitHub for the tag of the latest release (for example `0.4.8`, tags have no `v`). `pacman -U` installs the package `repo-doctor`; `--noconfirm` answers its question `Proceed with installation? [Y/n]` for you (leave it out to answer `Y` yourself).
 
 To build the package yourself instead, every release also carries a `PKGBUILD`:
 
@@ -63,7 +63,7 @@ repo-doctor --version
 prints the version, for example:
 
 ```
-repo-doctor 0.4.11
+repo-doctor 0.4.8
 ```
 
 `repo-doctor checks` lists all available checks (see [Checks](Checks)). Then continue with [Getting Started](Getting-Started).

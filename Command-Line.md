@@ -8,7 +8,7 @@ In the example outputs on this page, your home folder is shortened to `~`; repo-
 
 | Option | Meaning |
 |---|---|
-| `--version` | prints the version, e.g. `repo-doctor 0.4.11` |
+| `--version` | prints the version, e.g. `repo-doctor 0.4.8` |
 | `--help` | help for the program or for a command (`repo-doctor scan --help`) |
 | `--lang cs` / `--lang en` | language of the output and the TUI for this run (otherwise `REPO_DOCTOR_LANG`, `[ui] language` or the system language) |
 
