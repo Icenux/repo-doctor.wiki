@@ -1,29 +1,27 @@
-**[[repo-doctor|Home]]**
+**[Home](Home)**
 
-**Začínáme**
-- [[Instalace|Instalace]]
-- [[První spuštění|První-spuštění]]
+**Start**
+- [Installation](Installation)
+- [Getting Started](Getting-Started)
+- [Basic Usage](Basic-Usage)
 
-**Obrazovky**
-- [[Přehled a triáž|Přehled-a-triáž]]
-- [[Karta repa a diagnóza|Karta-repa-a-diagnóza]]
-- [[Léčba|Léčba]]
-- [[Odeslání oprav|Odeslání-oprav]]
-- [[Složky a hostingy|Složky-a-hostingy]]
-- [[Úklid a synchronizace|Úklid-a-synchronizace]]
-- [[Nastavení a export|Nastavení-a-export]]
-- [[Nástroje|Nástroje]]
+**Working with repos**
+- [Repo Card](Repo-Card)
+- [Treatment](Treatment)
+- [Publishing Fixes](Publishing-Fixes)
+- [Folders and Hosts](Folders-and-Hosts)
+- [Remote Repos](Remote-Repos)
+- [Cleanup and Sync](Cleanup-and-Sync)
+- [Export and Reports](Export-and-Reports)
+- [Settings](Settings)
+- [Tools](Tools)
+- [Scheduled Scan and Notifications](Scheduled-Scan-and-Notifications)
+- [MCP Server](MCP-Server)
 
 **Reference**
-- [[Kontroly|Kontroly]]
-- [[Klávesové zkratky|Klávesové-zkratky]]
-- [[Příkazová řádka a CI|Příkazová-řádka-a-CI]]
-- [[Konfigurace|Konfigurace]]
-
-**Automatizace**
-- [[Plánovaný sken|Plánovaný-sken-a-upozornění]]
-- [[MCP server|MCP-server]]
-
-**Ostatní**
-- [[Bezpečnost|Bezpečnost]]
-- [[Časté otázky|Časté-otázky]]
+- [Checks](Checks)
+- [Configuration](Configuration)
+- [Keyboard Shortcuts](Keyboard-Shortcuts)
+- [Command Line](Command-Line)
+- [Security](Security)
+- [FAQ](FAQ)

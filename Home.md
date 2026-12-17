@@ -1,62 +1,30 @@
-# repo-doctor – uživatelská příručka
+# repo-doctor
 
-**repo-doctor** je terminálová aplikace (TUI) pro Linux, která projde tvoje složky s git
-repozitáři, najde v nich bezpečnostní a hygienické problémy a pomůže je bezpečně opravit.
-Volitelně se připojí k tvým git hostingům (GitHub, Gitea, Forgejo, GitLab) a zkontroluje
-i to, co je vidět jen tam: veřejná repa, selhávající CI, bezpečnostní alerty. Opravy umí
-připravit v nové větvi a na požádání je i poslat, otevřít z nich PR/MR a po zelené CI mergnout.
+repo-doctor is a terminal application (TUI) for auditing and maintaining your local git repositories. It walks the folders with your repositories, optionally connects to their git hosts (GitHub, Gitea, Forgejo, GitLab) and finds security and hygiene problems: secrets in history, vulnerable dependencies, a missing `.gitignore`, risky CI and more. It can then **safely** prepare fixes as commits on a new branch and, only when you ask, push the branch, open a PR/MR and merge it after green CI.
 
-![Přehled – triáž repozitářů](images/prehled.png)
+![Overview screen with five repositories sorted by score, the Running and waiting block on the left and a preview of the selected repo at the bottom](images/overview.png)
 
-## Co umí
+It only reads by default. Anything that changes files, repositories or a host shows a preview first and waits for your confirmation, and the default button in every confirmation is **Cancel**. It works fully offline and needs nothing but `git`.
 
-| | |
-|---|---|
-| **Triáž** | Všechna repa na jedné obrazovce, seskupená podle nejzávažnějšího nálezu: HIGH / MED / LOW / BEZ NÁLEZŮ. U každého skóre 0–100, počty nálezů, stav gitu, hosting a „tep“ (aktivita za 30 dní). |
-| **Diagnóza** | Ke každému z **59 kontrol** vysvětlení, proč vadí, a postup opravy krok za krokem. Karta repa ukazuje i jazyky, závislosti, historii a údaje z hostingu. |
-| **Léčba** | Opravitelné nálezy (chybějící `.gitignore`, licence, pre-commit, zranitelné závislosti v lockfilu…) připraví jako commity v **nové větvi**. Tvoje rozdělaná práce zůstane nedotčená. |
-| **Odeslání oprav** | Push opravné větve, PR/MR, sledování CI (i jako graf jobů) a merge **jen po zelené CI**. Každý krok zvlášť, s náhledem a potvrzením. |
-| **Vyléčit a dotáhnout** | `P` v léčbě provede celou cestu větev → push → PR → čekání na CI → merge na pozadí. Průběh ukazují **Notifikace** na přehledu. |
-| **Tajemství** | Najde API klíče, hesla a privátní klíče v souborech i v celé historii commitů. Na obrazovce je vždy ukáže jen maskovaně. |
-| **Závislosti** | Zranitelné (OSV.dev), zastaralé a opuštěné závislosti, chybějící nebo nesedící lockfile, licence závislostí, SBOM. |
-| **Hostingy** | Veřejná repa s citlivým obsahem, selhávající CI, alerty, neaktivní PR, repa na hostingu bez lokálního klonu. |
-| **Úklid** | Uvolní místo po `node_modules`, `.venv`, `target`… ve starých projektech, vždy přes koš. |
-| **Synchronizace** | Dožene repa, která jsou pozadu za remotem, ale jen bezpečným fast-forwardem. |
-| **Nástroje** | Volitelné programy (`gitleaks`…) uvidíš na jedné obrazovce a po potvrzení je doinstaluješ. |
-| **Automatizace** | Plánovaný sken s upozorněním na změny, reporty pro CI (Markdown, JSON, HTML), MCP server pro AI asistenty (ve výchozím stavu jen pro čtení). |
+## Pages in reading order
 
-Funguje **úplně offline** a bez hostingů. Síťové kontroly jsou nadstavba, kterou jde kdykoli vypnout.
-Rozhraní je česky i anglicky ([[Nastavení|Nastavení-a-export]] › Jazyk).
-
-## Jak začít
-
-1. [[Instalace|Instalace]]: jeden balíček pro tvoji distribuci, nic dalšího, stačí `git`.
-2. [[První spuštění|První-spuštění]]: průvodce se zeptá na složky s repozitáři.
-3. [[Přehled a triáž|Přehled-a-triáž]]: jak číst hlavní obrazovku.
-4. [[Karta repa|Karta-repa-a-diagnóza]] → [[Léčba|Léčba]] → [[Odeslání oprav|Odeslání-oprav]]: od nálezu k mergnuté opravě.
-
-## Obsah příručky
-
-- **Začínáme:** [[Instalace|Instalace]] · [[První spuštění|První-spuštění]]
-- **Obrazovky:**
-  - [[Přehled a triáž|Přehled-a-triáž]]
-  - [[Karta repa a diagnóza|Karta-repa-a-diagnóza]]
-  - [[Léčba|Léčba]]
-  - [[Odeslání oprav|Odeslání-oprav]]
-  - [[Složky, hostingy a vzdálená repa|Složky-a-hostingy]]
-  - [[Úklid a synchronizace|Úklid-a-synchronizace]]
-  - [[Nastavení a export|Nastavení-a-export]]
-  - [[Nástroje|Nástroje]]
-- **Reference:**
-  - [[Kontroly|Kontroly]]
-  - [[Klávesové zkratky|Klávesové-zkratky]]
-  - [[Příkazová řádka a CI|Příkazová-řádka-a-CI]]
-  - [[Konfigurace|Konfigurace]]
-- **Automatizace:** [[Plánovaný sken a upozornění|Plánovaný-sken-a-upozornění]] · [[MCP server|MCP-server]]
-- **Ostatní:** [[Bezpečnost|Bezpečnost]] · [[Časté otázky|Časté-otázky]]
-
-> **Bezpečnost na první místě:** skenování jen čte. repo-doctor **nepushuje bez tvého výslovného
-> pokynu** (jen opravnou větev `repo-doctor/fixes-*`, nikdy force), nepřepisuje historii, nemaže
-> větve ani stashe a na hostingu nic nemění, dokud sám nepožádáš o PR/MR nebo merge. Všechno, co by
-> něco změnilo, nejdřív ukáže a čeká na potvrzení (výchozí volba je vždy „Zrušit“).
-> Podrobnosti v kapitole [[Bezpečnost|Bezpečnost]].
+1. [Installation](Installation): install on Arch Linux, Debian/Ubuntu, Fedora or from a tarball, then verify, update and uninstall.
+2. [Getting Started](Getting-Started): first run, the wizard and your first scan with sample data.
+3. [Basic Usage](Basic-Usage): the screen layout, the overview (triage), moving around, searching and filtering.
+4. [Repo Card](Repo-Card): findings of one repository and the diagnosis of every finding.
+5. [Treatment](Treatment): fixing findings on a new branch.
+6. [Publishing Fixes](Publishing-Fixes): push, PR/MR, CI, merge and sync of the fix branch.
+7. [Folders and Hosts](Folders-and-Hosts): which folders are scanned and how to connect a git host.
+8. [Remote Repos](Remote-Repos): repositories that exist only on the host, and cloning them.
+9. [Cleanup and Sync](Cleanup-and-Sync): freeing disk space and catching up with the remote by fast-forward.
+10. [Export and Reports](Export-and-Reports): Markdown, JSON, HTML and SBOM reports.
+11. [Settings](Settings): the Settings screen.
+12. [Tools](Tools): optional helper programs such as `gitleaks`.
+13. [Scheduled Scan and Notifications](Scheduled-Scan-and-Notifications): a regular scan in the background.
+14. [MCP Server](MCP-Server): read-only access for AI assistants.
+15. [Checks](Checks): every check repo-doctor runs.
+16. [Configuration](Configuration): every key of `config.toml` and the environment variables.
+17. [Keyboard Shortcuts](Keyboard-Shortcuts): all keys by screen.
+18. [Command Line](Command-Line): every command and option, exit codes and use in CI.
+19. [Security](Security): what repo-doctor never does, and how secrets and tokens are handled.
+20. [FAQ](FAQ): common problems and their solutions.
