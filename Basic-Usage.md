@@ -75,7 +75,7 @@ The search also matches the path, so a word contained in the folder name (for ex
 
 ### Help and the command palette
 
-- `?` shows help for the current screen (tab **This screen**: what it is for and its keys). `H` opens the full help (tab **All**: workflow, concepts, safety principles and all keys). `Tab` switches the tabs, `Esc` closes.
+- `?` shows help for the current screen (tab **This screen**: what it is for and its keys). `H` opens the full help (tab **All**: workflow, concepts, safety principles and all keys). `Tab`, `Shift+Tab` or the arrow keys `←` / `→` switch the tabs, `j` / `k` or `↓` / `↑` scroll, and `Esc`, `?` or `q` close the window.
 - `Ctrl+P` opens the command palette: type part of an action or a repo name and press `Enter`. Besides repo-doctor's own commands (each with its key, e.g. `Help` · `key ?`) it lists the built-in commands of the Textual framework without keys: **Keys**, **Maximize**, **Quit** and **Screenshot**. Their order in the list can vary.
 - `Ctrl+Q` quits (and stops a running scan).
 

@@ -208,7 +208,7 @@ Dialogs with fields (Add folder, Add hosting…).
 
 ## Confirmation dialogs
 
-Every dialog that changes something has the buttons **Cancel** and a confirm button (**Apply**, **Push**, **Create**, **Merge**, **To trash**, **Catch up**…). **Cancel** is selected by default: `Tab` switches the button, `Enter` presses the selected one and `Esc` cancels.
+Every dialog that changes something has the buttons **Cancel** and a confirm button (**Apply**, **Push**, **Create**, **Merge**, **To trash**, **Catch up**…). **Cancel** is selected by default: `Tab`, the arrow keys `←` / `→` or `h` / `l` switch the button, `Enter` presses the selected one and `Esc` cancels.
 
 ## Old keys (this release only)
 

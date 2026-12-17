@@ -32,7 +32,7 @@ Sync is **fast-forward only**: `git merge --ff-only` for clean repos on a tracke
 
 If you tried the local merge in [Publishing Fixes](Publishing-Fixes#local-merge-and-push-of-the-default-branch-with-the-sample-data), first return `proj` to the sample state as described there (step 3); otherwise `proj` is `diverged` and cannot be selected.
 
-1. Press `7`. The table has the columns **repo**, **branch**, **↓ ↑** (commits behind / ahead) and **status**. With the sample data:
+1. Press `7`. The table has the columns **repo**, **branch**, **↓ ↑** (commits behind / ahead) and **status**. With the sample data (the list and the screenshot show the state before you cloned `notes` in [Remote Repos](Remote-Repos); after the clone there is one more row, `notes  main  0 0  up to date`):
    - `[x]  proj  main  1 0  behind → 1 commit, 1 file`
    - `api` and `website`: `no tracked branch · the branch does not track any remote branch`
    - `shop  main  0 0  up to date`
