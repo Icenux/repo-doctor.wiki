@@ -36,11 +36,19 @@ Once a day it asks GitHub Releases (not in offline mode; turn it off with `[upda
 
 ### The secret scan says it would be more accurate with gitleaks
 
-repo-doctor has a built-in secret scanner; `gitleaks` is faster and knows more kinds of secrets. Install it on the [Tools](Tools) screen (`8`, then `i`) or with `repo-doctor tools --install`.
+repo-doctor has a built-in secret scanner that always runs; `gitleaks` is faster and adds the findings of its own rules that the built-in scanner does not have. The built-in rules apply the same way with and without it, and if gitleaks does not finish in time, the built-in results stay. Install it on the [Tools](Tools) screen (`8`, then `i`) or with `repo-doctor tools --install`.
 
 ### A finding is a false positive (a test key and so on)
 
-On the [Repo Card](Repo-Card), select the finding and press `a`: it goes to the **allowlist** with your reason and is no longer shown. Remove it in [Settings](Settings) (`d`). For one repo you can use `.repo-doctor.toml`. In files, a `repo-doctor:allow` (or `gitleaks:allow`) comment on the line works too.
+On the [Repo Card](Repo-Card#hiding-a-finding-allowlist), select the finding and press `a`, then the reason: `p` false positive, `a` accepted risk, `t` test data or `v` your own text. It goes to the **allowlist** and is no longer shown. `repo-doctor config allowlist` shows which checks you hide most often as false positives. Remove it in [Settings](Settings) (`d`). For one repo you can use `.repo-doctor.toml`. In files, a `repo-doctor:allow` (or `gitleaks:allow`) comment on the line works too.
+
+### A hidden secret shows up again after the update
+
+A secret that only gitleaks used to find (for example a Discord, Mailgun, PyPI, Tailscale or Telegram token while gitleaks was installed) is now found by the built-in scanner too and has a new key, the same with and without gitleaks. An older allowlist entry with the old key no longer matches; hide the finding again (`a`) and remove the old entry in [Settings](Settings).
+
+### A HIGH finding is marked `▲?` and the repo is not in the HIGH group
+
+The finding is a guess, for example a secret in documentation or a `.env` with only placeholder values. It deducts points but does not put the repo into the HIGH band, see [Repo Card](Repo-Card#confidence). Check it anyway: if the value is real, rotate it.
 
 ### A repo is in the group CANNOT BE CHECKED
 
@@ -52,7 +60,7 @@ A big repo did not finish the history scan in the time limit. Raise **history sc
 
 ### Where are the groups CRITICAL / WATCH / NO PULSE / HEALTHY?
 
-The overview now groups repos by their most severe finding: **HIGH / MED / LOW / NO FINDINGS** (and **CANNOT BE CHECKED**). The pulse is a column and a number in the summary. In the JSON report `repos[].band` has the new values and `schema_version` is 2.
+The overview now groups repos by their most severe finding: **HIGH / MED / LOW / NO FINDINGS** (and **CANNOT BE CHECKED**). The pulse is a column and a number in the summary. In the JSON report the same groups are in `repos[].band`, written as `high`, `medium`, `low`, `none` and `unchecked`; the current `schema_version` is 3 (it added `findings[].confidence` and `repos[].groups`, see [Export and Reports](Export-and-Reports#groups-and-confidence-in-the-reports)).
 
 ## Hosts and publishing
 

@@ -61,6 +61,7 @@ The [Overview](Basic-Usage) (key `0`).
 | `alt+1` | filter ▲ HIGH | `filter_high` |
 | `alt+2` | filter ◆ MED | `filter_medium` |
 | `alt+3` | filter ● LOW | `filter_low` |
+| `alt+4` | category filter (cycles) | `filter_category` |
 | `P` | problem repos only | `problems_only` |
 | `alt+g` | group: triage / folder / hosting / remote; on the repo card by action / category | `group_cycle` |
 | `N` | notifications: mark all as read | `inbox_read` |
@@ -78,7 +79,19 @@ The [Repo Card](Repo-Card).
 | `w` | open on the web | `open_web` |
 | `y` | copy path | `copy_path` |
 | `b` | export SBOM (CycloneDX) | `export_sbom` |
+| `t` | ask the provider whether the token still works (on a `secrets-tree` / `secrets-history` finding) | `verify_token` |
 | `p` | publishing fixes: push, PR, merge and CI state | `publish_open` |
+
+## Hiding a finding
+
+The **Hide finding** dialog that `a` opens on the [Repo Card](Repo-Card#hiding-a-finding-allowlist).
+
+| Key | Action | Action ID |
+|---|---|---|
+| `p` | false positive | `allow_false_positive` |
+| `a` | accepted risk | `allow_accepted_risk` |
+| `t` | test data | `allow_test_data` |
+| `v` | own reason (text) | `allow_custom` |
 
 ## Publishing fixes
 
@@ -208,7 +221,7 @@ Dialogs with fields (Add folder, Add hosting…).
 
 ## Confirmation dialogs
 
-Every dialog that changes something has the buttons **Cancel** and a confirm button (**Apply**, **Push**, **Create**, **Merge**, **To trash**, **Catch up**…). **Cancel** is selected by default: `Tab`, the arrow keys `←` / `→` or `h` / `l` switch the button, `Enter` presses the selected one and `Esc` cancels.
+Every dialog that changes something has the buttons **Cancel** and a confirm button (**Apply**, **Push**, **Create**, **Merge**, **To trash**, **Catch up**…). **Cancel** is selected by default: `Tab` switches the button, `Enter` presses the selected one and `Esc` cancels. In builds newer than release 0.4.9 the arrow keys and `h` / `l` switch the button too (`←` or `h` selects **Cancel**, `→` or `l` the confirm button); in 0.4.9 they do nothing, so there use `Tab`. You can see the difference in the **Remove folder** dialog (`1`, then `d`): `→` and `Enter` keep the folder in 0.4.9 (Cancel is still selected) and remove it in newer builds.
 
 ## Old keys (this release only)
 

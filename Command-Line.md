@@ -8,7 +8,7 @@ In the example outputs on this page, your home folder is shortened to `~`; repo-
 
 | Option | Meaning |
 |---|---|
-| `--version` | prints the version, e.g. `repo-doctor 0.4.8` |
+| `--version` | prints the version, e.g. `repo-doctor 0.4.9` |
 | `--help` | help for the program or for a command (`repo-doctor scan --help`) |
 | `--lang cs` / `--lang en` | language of the output and the TUI for this run (otherwise `REPO_DOCTOR_LANG`, `[ui] language` or the system language) |
 
@@ -31,21 +31,22 @@ Options:
   --help     Show this message and exit.
 
 Commands:
-  scan      Scans repositories and prints a report.
-  explain   Explains a check and prints the manual fix steps.
-  clean     Disk cleanup: regenerable folders ignored by git...
-  sync      Repo status against the remote and “fast-forward” – only `git...
-  fix       Treatment from the command line: scans the repo (offline),...
-  guard     Checks commits about to be pushed for secrets – for the...
-  sbom      Repository SBOM (CycloneDX 1.5) from lockfiles.
-  mcp       Starts the MCP server (stdio) – for Claude Code, Claude...
-  update    Checks for a new version; a tarball installation is also...
-  tools     Optional tools (gitleaks, wl-clipboard, xdg-utils, libnotify)...
-  checks    Lists all checks (ID, category, severity, automatic fix).
-  forges    Connected git hostings.
-  config    Configuration.
-  publish   Sending fixes: push a branch, PR/MR and merge.
-  schedule  Scheduled scan (user systemd timer).
+  scan          Scans repositories and prints a report.
+  explain       Explains a check and prints the manual fix steps.
+  clean         Disk cleanup: regenerable folders ignored by git...
+  sync          Repo status against the remote and “fast-forward” – only...
+  fix           Treatment from the command line: scans the repo...
+  guard         Checks commits about to be pushed for secrets – for the...
+  verify-token  Asks the provider whether the token from one secret...
+  sbom          Repository SBOM (CycloneDX 1.5) from lockfiles.
+  mcp           Starts the MCP server (stdio) – for Claude Code, Claude...
+  update        Checks for a new version; a tarball installation is also...
+  tools         Optional tools (gitleaks, wl-clipboard, xdg-utils,...
+  checks        Lists all checks (ID, category, severity, automatic fix).
+  forges        Connected git hostings.
+  config        Configuration.
+  publish       Sending fixes: push a branch, PR/MR and merge.
+  schedule      Scheduled scan (user systemd timer).
 ```
 
 ## Exit codes
@@ -76,7 +77,7 @@ The `--fail-on` threshold is `high` by default (`[checks] fail_on` in [Configura
 | `--fail-on` | `high` | exit code threshold: `high`, `medium`, `low` |
 | `--depth` | 3 | depth for the given paths (0–12) |
 | `--fetch` | off | `git fetch` before the scan (changes remote-tracking refs only) |
-| `--scheduled` | off | scheduled run: saves the result, notifies about changes, prints no report, exits 0 |
+| `--scheduled` | off | scheduled run: saves the result, notifies about changes, prints no report, exits 0. Together with `--output`, or with `--report` other than the default `md`, it is refused with exit code 2. Release 0.4.9 (`repo-doctor --version` prints `repo-doctor 0.4.9`) prints the message in Czech even with `--lang en`: `--scheduled nejde kombinovat s --report ani --output.`; builds newer than 0.4.9 print `--scheduled cannot be combined with --report or --output.` |
 
 ```
 Usage: repo-doctor scan [OPTIONS] [path]...
@@ -117,21 +118,23 @@ Example:
 $ repo-doctor scan --offline --report md
 # repo-doctor – report
 
-Scan 2026-12-16 18:03 CET (offline).
+Scan 2026-12-17 20:40 CET (offline).
 
 | repositories | ▲ HIGH | ◆ MED | ● LOW | health |
 |---:|---:|---:|---:|---:|
-| 4 | 1 | 3 | 23 | 66/100 |
+| 5 | 3 | 4 | 24 | 68/100 |
 
 ## Overview
 
 | score | repository | band | findings | hosting |
 |---:|---|---|---|---|
-| 32 ██░░░ | `api` | HIGH | ▲1 ◆0 ●5 | — |
-| 76 ████░ | `proj` | MED | ▲0 ◆1 ●7 | forgejo |
+| 19 █░░░░ | `api` | HIGH | ▲3 ◆0 ●5 | — |
 | 78 ████░ | `website` | MED | ▲0 ◆1 ●6 | — |
+| 80 ████░ | `proj` | MED | ▲0 ◆1 ●5 | forgejo |
 …
 ```
+
+(The sample data after all steps of the other pages; your numbers can differ.) Identical findings are one row with `· 2 places` and a collapsible list; a finding that is not certain has its confidence next to the severity, e.g. `▲ HIGH · guess` (see [Export and Reports](Export-and-Reports#groups-and-confidence-in-the-reports)).
 
 ## explain
 
@@ -200,7 +203,7 @@ Options:
   --help               Show this message and exit.
 ```
 
-Example:
+Example with the sample data before the cleanup on the [Cleanup and Sync](Cleanup-and-Sync) page (after it, the command prints only `Nothing to clean up.`):
 
 ```
 $ repo-doctor clean
@@ -241,7 +244,7 @@ Options:
   --help                Show this message and exit.
 ```
 
-Example:
+Example with the sample data before `proj` was caught up on the [Cleanup and Sync](Cleanup-and-Sync) page (after it, `proj` is `up to date`, a repo cloned from the host in the meantime, such as `notes`, has its own row, and the summary says `Can fast-forward 0 repos.`):
 
 ```
 $ repo-doctor sync
@@ -255,7 +258,7 @@ Can fast-forward 1 repo. Nothing was changed – use --apply. Without --fetch it
 
 ## fix
 
-`repo-doctor fix`. Treatment from the command line, see [Treatment](Treatment). `PATH` is the repo folder (default: the current folder). `--only` limits the fixes to some checks, `--variant` picks another variant (`check:variant`), `--dry-run` (default) only previews and `--apply` creates the fix branch.
+`repo-doctor fix`. Treatment from the command line, see [Treatment](Treatment). `PATH` is the repo folder (default: the current folder). `--only` limits the fixes to some checks, `--variant` picks another variant (`check:variant`; today only `prepush-guard` has variants: `precommit`, the default, and `local`, e.g. `--variant prepush-guard:local`. The preview names the other variants, e.g. `✓ prepush-guard: in the repo via pre-commit  (other variants: local)`, and an unknown name is refused with `prepush-guard has no variant x. Variants: precommit, local` and exit code `2`), `--dry-run` (default) only previews and `--apply` creates the fix branch.
 
 ```
 Usage: repo-doctor fix [OPTIONS] [path]
@@ -318,6 +321,48 @@ Arguments:
 Options:
   --help  Show this message and exit.
 ```
+
+## verify-token
+
+`repo-doctor verify-token`. Asks the provider whether the token of one secret finding still works, see [Repo Card](Repo-Card#does-the-token-still-work). `PATH` is the repo folder (default: current). Without `--finding` it only lists the secret findings with their fingerprints and sends nothing.
+
+```
+Usage: repo-doctor verify-token [OPTIONS] [path]
+
+  Asks the provider whether the token from one secret finding still works
+  (GitHub, GitLab, npm, Slack, Hugging Face, DigitalOcean, Stripe). Without
+  --finding it only lists the findings with their fingerprints. Before sending
+  it shows where the token will go and waits for confirmation (default no).
+
+  Exit: 0 = verified (verdict in the output), 1 = cancelled or cannot be
+  verified, 2 = input error.
+
+Arguments:
+  path <path>  Repo folder (default: current).  [default: .]
+
+Options:
+  --finding <str>  Finding fingerprint (from the listing or the JSON report).
+  --offline        Offline mode – nothing is sent.
+  --help           Show this message and exit.
+```
+
+Example in `~/projekty/api` of the sample data:
+
+```
+$ repo-doctor verify-token
+84b252630ffd633d  GitHub token · .env:1 · commit 1181184 · 1. 9. 2026  ghp_…(40 characters)
+8e6a5acc9dc989b7  GitHub token · .env:2 · commit 1181184 · 1. 9. 2026  ghp_…(40 characters)
+0d7088b1997b5e3a  GitLab token · .env:3 · commit 1181184 · 1. 9. 2026  glpa…(26 characters)
+
+To check one: repo-doctor verify-token . --finding <fingerprint>
+```
+
+![Terminal with repo-doctor verify-token --offline saying nothing was sent, and the listing of the three token findings of api with their fingerprints](images/cli-verify-token-offline.png)
+
+- `repo-doctor verify-token --finding 84b252630ffd633d` prints where the token will go (`Token ghp_…(40 characters) (GitHub token) will leave this machine: it will be sent to https://api.github.com/user.`), what the request does and does not do, and asks `Send the token? [y/N]:`. `Enter` or `n` prints `Cancelled – nothing was sent.` (exit `1`); `y` sends it and prints the verdict line, e.g. `Token ghp_…(40 characters): cannot verify – api.github.com is not reachable (ConnectError).`; after any verdict, `cannot verify` included, the exit code is `0`. After a `live` or `not live` verdict (only possible with an answer from the real provider, not with the sample data) a second line asks you to rotate the token. Exit `1` means cancelled, offline or refused before sending.
+- With `--offline`: `Offline mode: checking the token needs the network, nothing was sent.` (exit `1`).
+- `--finding 0d7088b1997b5e3a` (the GitLab token, `api` has no remote): `Cannot tell which GitLab instance the token is from (repo remotes: none) – nothing was sent. Check it by hand on your instance.` (exit `1`).
+- An unknown fingerprint: `No finding with fingerprint 0000000000000000 in the repo (list them without --finding).` (exit `2`).
 
 ## sbom
 
@@ -472,7 +517,7 @@ $ repo-doctor forges test
 
 ## config
 
-`repo-doctor config`. `repo-doctor config path` prints the path of the configuration, `repo-doctor config validate` checks it, including the key mapping. See [Configuration](Configuration).
+`repo-doctor config`. `repo-doctor config path` prints the path of the configuration, `repo-doctor config validate` checks it, including the key mapping, and `repo-doctor config allowlist` counts the hidden findings. See [Configuration](Configuration).
 
 ```
 Usage: repo-doctor config [OPTIONS] COMMAND [ARGS]...
@@ -483,8 +528,9 @@ Options:
   --help  Show this message and exit.
 
 Commands:
-  path      Prints the configuration path.
-  validate  Validates the configuration (including key mapping).
+  path       Prints the configuration path.
+  validate   Validates the configuration (including key mapping).
+  allowlist  Allowlist statistics: reasons for hiding and the checks most...
 ```
 
 ### config path
@@ -519,6 +565,35 @@ Example:
 $ repo-doctor config validate
 ✓ ~/.config/repo-doctor/config.toml is valid (1 folders, 1 hostings).
 ```
+
+### config allowlist
+
+`repo-doctor config allowlist`. Counts the findings hidden in `config.toml` by the reason (`kind`, see [Repo Card](Repo-Card#hiding-a-finding-allowlist)) and lists the checks most often hidden as false positives, so you can see which checks are noisy. It reads only `config.toml`, nothing is sent.
+
+```
+Usage: repo-doctor config allowlist [OPTIONS]
+
+  Allowlist statistics: reasons for hiding and the checks most often hidden as
+  false positives (from config.toml only, nothing is sent).
+
+Options:
+  --top <int range>  How many of the noisiest checks to list.  [default: 10;
+                     x>=1]
+  --help             Show this message and exit.
+```
+
+Example after hiding `no-remote` of `api` as an accepted risk:
+
+```
+$ repo-doctor config allowlist
+Allowlist: 1 exception – false positive 0, accepted risk 1, test data 0, other reason 0
+No finding is hidden as a false positive.
+Counted from config.toml on this computer only, nothing is sent anywhere.
+```
+
+![Terminal with the output of repo-doctor config allowlist: one exception, accepted risk 1, no finding hidden as a false positive](images/cli-config-allowlist.png)
+
+With an empty allowlist it prints `The allowlist is empty.` An entry hidden with an own reason (without `kind`) counts as `other reason`.
 
 ## publish
 
@@ -717,14 +792,18 @@ The scheduled scan is not installed (repo-doctor schedule install).
 
 ## Use in CI
 
+Unpack the application **outside** the scanned repository, e.g. into `$RUNNER_TEMP` (GitHub Actions) or a folder from `mktemp -d`. If you unpack it into the checkout, repo-doctor scans its own files too: the report then shows `uncommitted` (an untracked folder) and `scan-incomplete` (files it skips, such as `repo-doctor/_internal/base_library.zip`), which have nothing to do with your repository.
+
 ```yaml
 - name: repo-doctor
   run: |
-    curl -fsSL https://github.com/Icenux/repo-doctor/releases/latest/download/repo-doctor-linux-x86_64.tar.gz | tar xz
-    ./repo-doctor/repo-doctor scan . --offline --fail-on high
+    curl -fsSL https://github.com/Icenux/repo-doctor/releases/latest/download/repo-doctor-linux-x86_64.tar.gz | tar xz -C "$RUNNER_TEMP"
+    "$RUNNER_TEMP/repo-doctor/repo-doctor" scan . --offline --fail-on high
 ```
 
 The job fails (exit code `1`) when the repository has a finding at or above the threshold. `--report json` gives a report with a versioned schema (`schema_version`, `docs/report-schema.json` in the repository).
+
+To check it before you add it to a workflow, run the same two lines in a fresh repository that has only a committed `README.md`, with `RUNNER_TEMP=$(mktemp -d)` set first. The report then lists only findings about the repository itself (`gitignore-missing`, `ci-missing`, `license-missing`, `no-remote`, `precommit-missing`), no `uncommitted` and no `scan-incomplete`, the exit code is `0` and `git status --porcelain` prints nothing.
 
 ## Related
 

@@ -1,8 +1,8 @@
 # Basic Usage
 
-Everyday work starts and ends on the **Overview** (key `0`): scan, see which repository needs attention most, open it, fix it and publish the fix. This page explains the screen layout and how to move around. The screenshots use the sample data from [Getting Started](Getting-Started). Some of them were taken later, after the fix of `proj` from [Publishing Fixes](Publishing-Fixes), so the **RUNNING AND WAITING** block and the *What now* line can show one more waiting fix than you see right after Getting Started.
+Everyday work starts and ends on the **Overview** (key `0`): scan, see which repository needs attention most, open it, fix it and publish the fix. This page explains the screen layout and how to move around. The screenshots use the sample data from [Getting Started](Getting-Started), right after its last step.
 
-![Overview with the tab bar at the top, summary, Running and waiting block, triage list and preview of the selected repo](images/overview.png)
+![Overview with the tab bar at the top, summary, Running and waiting block, triage list and preview of the selected repo api](images/overview.png)
 
 ## Screen layout
 
@@ -10,10 +10,10 @@ Every screen has the same frame:
 
 | Part | Where | What it shows |
 |---|---|---|
-| Tab bar | top line | `repo-doctor` and the numbered tabs `0 Overview`, `1 Folders`, `2 Host.`, `3 Remote`, `6 Cleanup`, `7 Sync`, `5 Exp.`, `4 Sett.`, `8 Tools`; the active one is highlighted. On the right `● online`, or `offline` in offline mode (`O`). |
+| Tab bar | top line | `repo-doctor` and the numbered tabs `0 Overview`, `1 Folders`, `2 Host.`, `3 Remote`, `6 Cleanup`, `7 Sync`, `5 Exp.`, `4 Sett.`, `8 Tools`; the active one is highlighted. This is the Overview at 120 columns: when the names do not fit, the tabs are shortened (`2 Host.`, `5 Exp.`, `4 Sett.`), but the active tab always keeps its full name, so on Settings the bar reads `0 Overv. … 4 Settings` and on Hostings `0 Overv. … 2 Hostings`. On the right the connection state: `● online`, or `○ offline` in offline mode (`O`); in a wide terminal also the time of the last scan and the number of connected hosts, e.g. `● online · scan 00:13 · 1 hosting`. |
 | Breadcrumbs | second line | where you are, e.g. `Overview › api`. On a repo it ends with its progress `✓ scan ── ● treatment ── ○ local merge` (or `… ── ○ push ── ○ PR ── ○ CI ── ○ merge` for a repo with a host). |
 | What now | second line, right | the most urgent things across all repos, e.g. `What now: 1 repo with a secret · 1 fix waiting for merge` |
-| Status line | second line from the bottom | the result of the last action, e.g. `i Scan finished: 5 repositories, 35 findings.` |
+| Status line | second line from the bottom | the result of the last action, e.g. `i Scan finished: 5 repositories, 39 findings.`; on the overview without any newer message it shows the last scan, see below |
 | Key bar | bottom line | the keys of the current screen; the main action is highlighted. `esc back  ? help  ctrl+p commands` are always on the right. |
 
 ## The overview
@@ -22,20 +22,37 @@ Every screen has the same frame:
 
 **Left panel:**
 
-- **RUNNING AND WAITING** – fixes in progress, failed CI and fix branches waiting for the next step. `✓ shop` means the PR of `shop` passed CI and waits for a merge. `Enter` on an item opens its [Publishing Fixes](Publishing-Fixes) page.
-- **FOLDERS** – watched folders and the number of repos in each (see [Folders and Hosts](Folders-and-Hosts)).
-- **HOSTINGS** – connected hosts with their number of repos; `○ no remote` counts repos without a remote.
-- **FILTER** – the active filters and their keys: `alt+1` HIGH, `alt+2` MED, `alt+3` LOW, `P` problems only, `alt+g` grouping, and the category.
+- **RUNNING AND WAITING** – fixes in progress, failed CI and fix branches waiting for the next step. Each item has a mark and a short text: `⟳` a workflow is running or the PR waits for CI, `!` CI failed, `↑` the fix branch waits for a push, `✓` the fix branch is ready for your next step (`branch is on the remote, create a PR`, or `PR #12 ready to merge` once the state of the PR is known, i.e. after you opened its Publishing Fixes page). Unread events of the treatment workflows (e.g. of **Finish automatically**) are listed too, with the mark of their level: `✗` an error (e.g. `✗ proj` with `There is no PR for…`), `!` a warning, `·` information (e.g. `· proj` with `PR #13 created, wa…`), `✓` success. `Enter` on such an item marks the event read and opens the Publishing Fixes page of its repo. They count in the number in the heading (e.g. `RUNNING AND WAITING 4`) until they are read; the row `N mark all read` under them (or the key `N`) marks all of them read at once. `✓ shop` in the sample data is the pushed fix branch of `shop`. To open an item, see **Using the left panel** below.
+- **FOLDERS** – watched folders and the number of repos in each (see [Folders and Hosts](Folders-and-Hosts)); `Enter` on a folder shows only its repos.
+- **HOSTINGS** – connected hosts with their number of repos; `○ no remote` counts repos without a remote. `Enter` on a row shows only those repos.
+- **FILTER** – the filters and their keys: `alt+1` HIGH, `alt+2` MED, `alt+3` LOW, `P` problems only, `alt+g` grouping and `alt+4` category. `■` marks a filter that is on, `□` one that is off. `Enter` on a row does the same as its key.
 
-**TRIAGE** (the list): repos grouped by their most severe finding into **HIGH**, **MED**, **LOW** and **NO FINDINGS**. Inside a group they are sorted by score; the box title shows `sorted: score ↑`. Columns:
+**Using the left panel:** `Tab` moves the focus between the repo list and the left panel (the panel with the focus has a bright frame). In the panel, `j` / `k` move the selected row: an item of RUNNING AND WAITING is highlighted, a folder or host row gets `▸` in front. The panel remembers its selected row, also after you come back with `Esc`, so check which row is selected before you press `Enter`:
+
+| Selected row | `Enter` |
+|---|---|
+| an item of RUNNING AND WAITING, e.g. `✓ shop` | opens its [Publishing Fixes](Publishing-Fixes) page (`Esc` returns to the overview, the focus stays in the panel) |
+| a folder, e.g. `▸ projekty` | shows only repos in that folder; the list says `1 repo hidden by the filter folder “projekty”` (`notes`, which is only on the host, is not in the folder) |
+| `▸ ◆ Forgejo` | shows only repos on that host: `2 repos hidden by the filter hosting “forgejo”` |
+| `▸ ○ no remote` | shows only repos without a remote: `3 repos hidden by the filter hosting “-”` |
+| a FILTER row | turns that filter on or off, e.g. `▲ HIGH` gives `■ ▲ HIGH` and `4 repos hidden by the filter “HIGH and above”` |
+
+`Enter` on the same row again turns its filter off. With the sample data, the steps from the overview right after start are: `Tab`, `j` (selects `✓ shop`), `Enter`. Pressing `j` once more instead selects `▸ projekty`.
+
+**Status line on the overview:** as long as there is no newer message, it shows the result of the last scan, e.g. `✓ Scan finished 04:44 · 5 repositories · since yesterday: +1 ● LOW`: the time of the last scan (`HH:MM`), the number of repositories and, when the numbers changed, the difference against the previous saved scan, per severity (`+` more findings, `−` fewer; `▲ HIGH`, `◆ MED`, `● LOW`). The part `since yesterday: …` is missing when nothing changed or when there is only one saved scan. Any action that writes a message (e.g. a new scan: `i Scan finished: 5 repositories, 39 findings.`) replaces it.
+
+**TRIAGE** (the list): repos grouped by their most severe finding (a guess does not count as HIGH) into **HIGH**, **MED**, **LOW** and **NO FINDINGS**. Inside a group they are sorted by score; the box title shows `sorted: score ↑`. Columns:
 
 | Column | Meaning |
 |---|---|
-| SCORE | 0–100 with a bar. A repo with a HIGH finding scores 1–39, one with only MED/LOW findings 40–100. |
+| SCORE | 0–100 with a bar. A repo with a HIGH finding scores 1–39, one with only MED/LOW findings 40–100. A HIGH finding that is only a guess (`▲?`, see [Repo Card](Repo-Card#confidence)) counts like MED/LOW findings here. |
 | REPOSITORY | folder name of the repo |
 | ▲ ◆ ● | number of HIGH, MED and LOW findings |
 | GIT | git state: `clean`, `~1` (one uncommitted file), `no remote`, `hosting only` (exists only on the host), ahead/behind |
-| NEXT STEP | what moves the repo forward most, with its key: `f treatment · 6 fixes`, `p publishing`, `commit`, `3 clone (remote repos)` |
+| HOSTING | where the repo is hosted and its visibility there: `Forgejo · public`, `GitHub · private`, `unknown` when the host did not report the visibility, `no remote` for a repo without a remote, `—` when the remote does not belong to any connected host. The column is shown only when the terminal has room for it. |
+| ACTIVITY | when the last commit was made, e.g. `today`, `2w ago`, `3mo ago`. Shown only in a very wide terminal (about 180 columns). |
+| LAST MONTH | number of commits in the last 30 days. Shown together with ACTIVITY. |
+| NEXT STEP | what moves the repo forward most, with its key: `f treatment · 7 fixes`, `p publishing`, `commit`, `3 clone (remote repos)` |
 
 **PREVIEW** (bottom): for the selected repo, **WHY THE SCORE IS LOW** lists its findings with `✓ treat` (the treatment fixes it) or `manual`; **WHAT TO DO** lists the keys: `f` treatment, `⏎` card, `p` publishing.
 
@@ -68,9 +85,13 @@ The search also matches the path, so a word contained in the folder name (for ex
 ### Filter, group and sort
 
 - `alt+1`, `alt+2`, `alt+3` set a minimum severity: `alt+1` shows only repos with a HIGH finding, `alt+2` repos with a MED **or HIGH** finding, `alt+3` repos with any finding (the list then says e.g. `… hidden by the filter “MED and above”`); pressing the same key again turns the filter off; `P` keeps only problem repos. The FILTER box shows which filters are on (`■`).
+- `alt+4` filters by the category of the findings and cycles through **Security** → **Maintenance** → **Git state** → **Hosting** → off. Only repos with a finding of that category stay, the FILTER box shows the category with `■` (e.g. `■ Security  alt+4`) and the list says e.g. `2 repos hidden by the filter “Security”`. With the sample data, **Security** keeps `api`, `proj` and `shop`.
+
+  ![Overview with the category filter Security: api, proj and shop stay, the list says 2 repos hidden by the filter Security and the FILTER box shows Security with alt+4](images/category-filter.png)
+
 - `alt+g` switches the grouping: triage / folder / hosting / remote.
 - `z` collapses the group of the selected repo; `z` or `Enter` on a collapsed header expands it.
-- `S` sorts by the next column, `s` reverses the order.
+- `S` sorts by the next column (score, name, ▲, ◆, ●, git, hosting, activity), also by a column that is hidden in a narrow terminal; `s` reverses the order.
 - `N` marks all notifications as read.
 
 ### Help and the command palette

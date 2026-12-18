@@ -135,6 +135,20 @@ The token itself never belongs in `config.toml`. See [Folders and Hosts](Folders
 | `allowlist[].reason` | string | why it is hidden, required |
 | `allowlist[].check` | string | the check ID (informative) |
 | `allowlist[].repo` | string | the repo name (informative) |
+| `allowlist[].kind` | `"false_positive"`, `"accepted_risk"` or `"test_data"` | the kind of reason chosen in the **Hide finding** dialog; missing for an own reason and in entries from older versions (they hide the same way) |
+
+```toml
+[[allowlist]]
+hash = "0123456789abcdef"
+reason = "false positive"
+check = "secrets-history"
+repo = "api"
+kind = "false_positive"
+```
+
+`repo-doctor config allowlist` counts the entries by kind and lists the checks hidden most often as false positives (see [Command Line](Command-Line#config-allowlist)).
+
+Findings that only gitleaks used to report (for example tokens of Discord, Mailgun, PyPI, Tailscale or Telegram while gitleaks was installed) now come from the built-in scanner and have a new key. An older allowlist entry for such a finding no longer matches: hide the finding again.
 
 ## Top-level keys
 
@@ -143,18 +157,40 @@ The token itself never belongs in `config.toml`. See [Folders and Hosts](Folders
 | `ignore_paths` | list of globs | `[]` | paths inside repos that checks ignore, e.g. `["vendor/**"]` |
 | `ignore_repos` | list of names or globs | `[]` | repos that are not scanned, e.g. `["*-fork"]`; for host repos `owner/repo` or `hosting:owner/repo` |
 | `license` | `MIT` / `ISC` / `BSD-2-Clause` / `Unlicense` | `MIT` | the license the `license-missing` fix adds |
-| `templates_dir` | path | – | a folder with your own fix templates, e.g. `"~/.config/repo-doctor/templates"` |
+| `templates_dir` | path | – | a folder with your own fix templates, e.g. `"~/.config/repo-doctor/templates"` (see [Custom fix templates](#custom-fix-templates)) |
 | `ssh_batch_mode` | boolean | true | `false` = don't add `-o BatchMode=yes` to SSH (for a custom SSH wrapper) |
 | `hide_fake_secrets` | boolean | true | `false` = also report obviously made-up values (`abcdef…`, `123456…`) found by gitleaks |
 | `allow_http_hosts` | list | `[]` | hosts where unencrypted `http` is allowed (host name, `*.domain`, IP, CIDR) |
 | `my_emails` | list | `[]` | your other e-mail addresses for the `email-exposure` check |
 | `my_terms` | list | `[]` | your name, login and machine names for the `personal-data` check (global configuration only) |
 
+### Custom fix templates
+
+Some fixes create a file from a built-in template. To use your own text, put a file with the exact name below into the `templates_dir` folder; a file that is not there falls back to the built-in template.
+
+| File in `templates_dir` | Fix that uses it | Variables |
+|---|---|---|
+| `README.md` | `readme-missing` | `$name` (repo name), `$install` (install command for the detected ecosystem), `$ecosystem` (`python`, `node`, `rust`, `go` or empty) |
+| `LICENSE-MIT`, `LICENSE-ISC`, `LICENSE-BSD-2-Clause`, `LICENSE-Unlicense` (the one matching `license`) | `license-missing` | `$year`, `$author` (git `user.name`) |
+| `ci-python.yml`, `ci-node.yml`, `ci-rust.yml`, `ci-go.yml`, `ci-generic.yml` (by the detected ecosystem) | `ci-missing` | none |
+| `pre-commit-config.yaml` | `precommit-missing` | none |
+| `dockerignore` | `docker-hygiene` (missing `.dockerignore`) | none |
+
+Variables are written as `$name` or `${name}`. A literal dollar sign is `$$`; an unknown `$word` is left as it is. For example `templates/README.md`:
+
+```markdown
+# $name
+
+## Installation
+
+$install
+```
+
 ## Interface: `[ui]`
 
 | Key | Type | Default | Meaning |
 |---|---|---|---|
-| `ui.editor` | string | – | the command for `o` on the repo card, e.g. `"nvim"`; unset = `$VISUAL`, `$EDITOR`, `vi` |
+| `ui.editor` | string | – | the command for `o` on the repo card, e.g. `"nvim"`; unset = `$VISUAL`, `$EDITOR`, `vi`. Only known editors open the file at the line of the finding (see [Settings](Settings)); another command gets just the file path |
 | `ui.group_by` | `triage` / `root` / `forge` / `remote` | `triage` | grouping of the overview (`alt+g` changes it) |
 | `ui.scan_on_start` | boolean | false | `true` = scan right after the TUI starts |
 | `ui.language` | `auto` / `cs` / `en` | `auto` | language of the interface |

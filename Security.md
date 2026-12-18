@@ -7,7 +7,7 @@ repo-doctor looks into many repositories, some of them possibly foreign. This pa
 - push without your explicit instruction (only the [Publishing Fixes](Publishing-Fixes) steps and the [carry-through workflow](Treatment#heal-and-carry-through-d) you start yourself),
 - use force, rewrite history, delete branches or stashes, or touch uncommitted changes,
 - write anything to a host that you didn't ask for (the API scan only reads),
-- **print a secret.** In the TUI, reports, logs, JSON, MCP and notifications you only see the masked form, e.g. `ghp_…(40 characters)` or `AKIA…(20 chars)`; the same goes for host tokens and e-mail addresses (`u***@user.abc`). Unmasking is impossible; `o` on the [Repo Card](Repo-Card) opens the file in your editor.
+- **print a secret.** In the TUI, reports, logs, JSON, MCP and notifications you only see the masked form, e.g. `ghp_…(40 characters)` or `AKIA…(20 characters)`; the same goes for host tokens and e-mail addresses (`u***@user.abc`). Unmasking is impossible; `o` on the [Repo Card](Repo-Card) opens the file in your editor.
 
 ## Read only
 
@@ -26,6 +26,7 @@ Each of these shows a confirmation dialog first. **Cancel** is selected by defau
 - **Sync** (`7`, `repo-doctor sync --apply`) – the only feature that changes the working tree, and only by fast-forward on clean repos on a tracked branch; the state is checked again right before.
 - **Publishing fixes** (`P`, `C`, `M`, `L`, `U`, `repo-doctor publish … --apply`) – the only thing that writes to a remote and a host: one fix branch (without force and tags, after the secret check), a PR/MR, the merge after green CI and a local fast-forward. Each step is separate, with a preview and confirmation.
 - **Cloning** on [Remote Repos](Remote-Repos) and the [scheduled scan](Scheduled-Scan-and-Notifications) (a user systemd timer).
+- **Checking whether a found token still works** (`t` on the [Repo Card](Repo-Card#does-the-token-still-work), `repo-doctor verify-token`) – the only case in which a found secret leaves your computer, and only to its own provider's official address (for example `https://api.github.com/user`), which the dialog names before sending. One read-only request, one finding at a time, never by itself (not in a scan, the scheduled scan, `repo-doctor guard` or the MCP server) and never in offline mode. When repo-doctor cannot tell where the token belongs (for example a GitLab token in a repo without a remote), it refuses and sends nothing. The token value is never saved or printed; only the verdict is kept.
 
 ## A foreign repo runs nothing
 

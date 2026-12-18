@@ -21,7 +21,7 @@ The **Settings** screen (key `4`) edits the most common options of `~/.config/re
 | Editor | `automatic ($VISUAL / $EDITOR)`, the installed editors repo-doctor knows, `custom command…`; the line below says what will run, e.g. `Will run: vi (from: default)` | automatic | `[ui] editor` |
 | CLI exit code threshold (fail-on) | `▲ HIGH`, `◆ MEDIUM`, `● LOW` | HIGH | `[checks] fail_on` |
 | License for the license-missing fix | `MIT`, `ISC`, `BSD-2-Clause`, `Unlicense` | MIT | `license` |
-| Custom fix templates (folder, optional) | a folder, e.g. `~/.config/repo-doctor/templates` | none | `templates_dir` |
+| Custom fix templates (folder, optional) | a folder, e.g. `~/.config/repo-doctor/templates`; file names and variables are in [Configuration](Configuration#custom-fix-templates) | none | `templates_dir` |
 | Active checks (space toggles) | one check box per check, `▐X▌` = on | all on | `[checks] disabled` |
 | Limits | numbers, see the table below | | `[limits]` |
 | Ignored paths in repos (glob, comma-separated) | e.g. `vendor/**, docs/examples/**` | none | `ignore_paths` |
@@ -30,10 +30,10 @@ The **Settings** screen (key `4`) edits the most common options of `~/.config/re
 | Your terms for the personal data check (my_terms, comma-separated) | your name, login, machine names | none | `my_terms` |
 | MCP server for AI assistants | network: `offline only (default)` / `network checks too (OSV, hosts)`; scope: `only repos in watched folders (default)` / `other repos by path too`; buttons **Copy command for Claude Code** and **Copy JSON for Claude Desktop** | offline, watched folders | `[mcp]`, see [MCP Server](MCP-Server) |
 | MCP writes (check boxes under the MCP options) | `fix branch (fix_branch) – nothing is pushed`, `allowlist exception (allowlist_add)`, `fast-forward a repo (sync_ff)`, `push the fix branch and PR/MR (publish_fix) – uses the network` | all off | `[mcp] writes`, see [MCP Server](MCP-Server#writes-off-by-default) |
-| Optional tools | the state of `gitleaks` and the other tools | | see [Tools](Tools) |
-| Finding allowlist (d removes the selected one) | hidden findings with their reason | empty | `[[allowlist]]` |
+| Optional tools | no fields, only the line `Manage gitleaks, clipboard, browser and notifications on the Tools screen (key 8).`; the state of the tools is on the [Tools](Tools) screen | | – |
+| Finding allowlist (d removes the selected one) | hidden findings: columns **hash**, **check**, **repo**, **type** (false positive, accepted risk, test data, or empty for an own reason) and **reason**; an empty table says `empty (hide a finding with key a in the repo card)`. A line under the table names the checks you hide most often as false positives, e.g. `Most often hidden as false positives: no-remote 1× (counted from config.toml only, nothing is sent anywhere)`, or says `No finding is hidden as a false positive.` | empty | `[[allowlist]]` (`kind` is the type) |
 
-The **Editor** is used by `o` on the [Repo Card](Repo-Card): it opens the file of the finding at its line. If the chosen editor is not installed, the line below the field warns `⚠ not installed, choose another`.
+The **Editor** is used by `o` on the [Repo Card](Repo-Card): it opens the file of the finding. An editor repo-doctor knows (vi, vim, nvim, nano, micro, kak, hx/helix, emacs, emacsclient, gedit, code, codium, subl, zed, kate) opens it at the line of the finding; any other command gets only the path of the file. If the chosen editor is not installed, the line below the field warns `⚠ not installed, choose another`.
 
 ### Limits
 
@@ -69,7 +69,7 @@ The **Editor** is used by `o` on the [Repo Card](Repo-Card): it opens the file o
 ## Steps: remove a hidden finding
 
 1. Hide a finding on the [Repo Card](Repo-Card#hiding-a-finding-allowlist) first (`a`).
-2. On Settings, press `Tab` until the focus is in the **Finding allowlist** table and select the entry.
+2. On Settings, press `Tab` until the focus is in the **Finding allowlist** table (it is the last part of the page) and select the entry. `d` removes an entry only in this table. Elsewhere on the page it says `Move to the allowlist table first (tab).`, and in a text field (for example **Ignored paths**) it is typed into the field and saved like any other letter, so press it only when the table has the focus.
 3. Press `d`. The **Remove from allowlist** dialog asks `Remove exception <hash> (<check>)?` and shows the reason. **Cancel** is selected.
 4. Press `Tab` to select **Remove** and press `Enter`. The status line says `Removed from the allowlist – the finding shows again after the next scan (<check>).`
 

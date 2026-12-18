@@ -19,7 +19,7 @@ curl -fLO "https://github.com/Icenux/repo-doctor/releases/download/$ver/repo-doc
 sudo pacman -U --noconfirm "./repo-doctor-$ver-1-x86_64.pkg.tar.zst"
 ```
 
-The first command makes sure `git` is installed. The second one asks GitHub for the tag of the latest release (for example `0.4.8`, tags have no `v`). `pacman -U` installs the package `repo-doctor`; `--noconfirm` answers its question `Proceed with installation? [Y/n]` for you (leave it out to answer `Y` yourself).
+The first command makes sure `git` is installed. The second one asks GitHub for the tag of the latest release (for example `0.4.9`, tags have no `v`). `pacman -U` installs the package `repo-doctor`; `--noconfirm` answers its question `Proceed with installation? [Y/n]` for you (leave it out to answer `Y` yourself).
 
 To build the package yourself instead, every release also carries a `PKGBUILD`:
 
@@ -63,7 +63,7 @@ repo-doctor --version
 prints the version, for example:
 
 ```
-repo-doctor 0.4.8
+repo-doctor 0.4.9
 ```
 
 `repo-doctor checks` lists all available checks (see [Checks](Checks)). Then continue with [Getting Started](Getting-Started).
@@ -83,10 +83,19 @@ Everything works without them; the related feature is simply turned off. See [To
 ## Updates
 
 - **Arch Linux:** download and install the package of the new release the same way (`sudo pacman -U`). With the `PKGBUILD`, download the new `PKGBUILD` and run `makepkg -si --noconfirm` again.
-- **.deb / .rpm:** on installation the package adds a signed package repository, so new versions arrive with the regular system update (`sudo apt update && sudo apt upgrade`, `sudo dnf upgrade`).
-- **Tarball:** `repo-doctor update` downloads the new release, verifies its signature and checksum with a key built into the application and only then replaces the old version. It needs `gpg`.
+- **.deb / .rpm:** the package adds a signed package repository, so new versions arrive with the regular system update.
+- **Tarball:** `repo-doctor update` replaces the application with a newer release after checking its signature (it needs `gpg`).
 
-Once a day the TUI checks whether a new version exists and tells you. `repo-doctor update --check` checks by hand. Without access to GitHub it prints `GitHub Releases are not available: …` and exits with code `2`; nothing changes. Turn the check off with `[updates] check = false` (see [Configuration](Configuration)); in offline mode no check is made.
+`repo-doctor update --check` checks by hand whether a newer release exists and changes nothing. With the sample data of [Getting Started](Getting-Started) you can try two cases:
+
+| Situation | Command | Output | Exit code |
+|---|---|---|---|
+| you have the newest release | `repo-doctor update --check` | `✓ You have the latest version 0.4.9.` | `0` |
+| GitHub cannot be reached | `HTTPS_PROXY=http://127.0.0.1:9 repo-doctor update --check` | `GitHub Releases are not available: ConnectError` | `2` |
+
+When a newer release exists, the same command (and, once a day, the TUI) names it and says how to update your kind of installation; this needs a newer release than the one you have, so the sample data cannot show it.
+
+Turn the check off with `[updates] check = false` (see [Configuration](Configuration)); in offline mode no check is made.
 
 ## Uninstallation
 

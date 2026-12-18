@@ -14,7 +14,7 @@ Press `1`. The table lists every watched folder with its **status** (`● on` / 
 
    ![Add folder dialog with the fields Path, Search depth, Exclude patterns and the Follow symlinks and Enabled check boxes](images/folder-dialog.png)
 
-2. Fill in the fields (`Tab` moves to the next field):
+2. Fill in the fields. In **Path**, `Tab` first accepts the folder suggested after your text (e.g. `~/projekty` → `~/projekty/`, then the first subfolder `~/projekty/api/`); it moves to the next field only when nothing is suggested. So type the path and then either save right away (step 3; the depth is filled in from the suggestion) or press `Shift+Tab` seven times to get back to **Search depth** without changing the path. In the other fields `Tab` moves to the next field:
 
    | Field | Meaning | Default |
    |---|---|---|
@@ -30,7 +30,7 @@ Press `1`. The table lists every watched folder with its **status** (`● on` / 
 
 - `e` edits the selected folder (the same dialog).
 - `space` enables or disables it temporarily (its repos are not scanned).
-- `d` removes it from the configuration (the folder on disk is untouched).
+- `d` removes it from the configuration (the folder on disk is untouched). The **Remove folder** dialog asks `Stop watching ~/projekty?` and says `Nothing is deleted from disk – it is only removed from config.toml.`; **Cancel** is selected, `Tab` and `Enter` remove it.
 
 ### How discovery works
 
@@ -50,9 +50,19 @@ Press `2`. The table lists the connected hosts: **name**, **connection**, **type
 ### Test the connection
 
 1. Select the host and press `T`.
-2. The **connection** column changes from `not tested (T)` to `✓ nekdo · 3 repos` (the account name and the number of repositories the token sees). A wrong token shows an error instead.
+2. The **connection** column changes from `not tested (T)` to `✓ nekdo · 3 repos` (the account name and the number of repositories the token sees). A token the host rejects shows `✗ error` instead.
 
 `repo-doctor forges test` does the same on the command line.
+
+To see the error with the sample data: besides `git.example.ts.net`, the sample setup has a second Forgejo server, `https://forge.example.com`, that rejects every token (HTTP 401). Add it for a moment:
+
+```sh
+cp ~/.config/repo-doctor/config.toml ~/config.toml.bak
+printf '\n[[forges]]\nname = "other"\ntype = "forgejo"\nurl = "https://forge.example.com"\ntoken_env = "OTHER_TOKEN"\n' >> ~/.config/repo-doctor/config.toml
+OTHER_TOKEN=wrong FORGEJO_TOKEN=test-token repo-doctor forges test
+```
+
+It prints `✓ forgejo (forgejo): user nekdo, sees 3 repositories` with a note about the token scope, then `✗ other (forgejo): invalid or expired token (401)`, and exits with `1`. In the TUI (`OTHER_TOKEN=wrong FORGEJO_TOKEN=test-token repo-doctor`, key `2`, select `other`, `T`) the **connection** column of `other` shows `✗ error`. Restore the configuration afterwards: `cp ~/config.toml.bak ~/.config/repo-doctor/config.toml`.
 
 ### Add a host
 
@@ -89,6 +99,36 @@ The token is never shown in the UI and is **never stored in `config.toml`**. The
 | file with 600 permissions in `~/.config/repo-doctor/tokens/<name>` (servers without a keyring; the token is pasted in the dialog) | `token_source = "file"` |
 | environment variable | `token_env = "FORGEJO_TOKEN"` |
 | command (its output is trimmed and never logged) | `token_cmd = "pass show git/forgejo"` |
+
+#### Try the sources with the sample data
+
+The sample host from [Getting Started](Getting-Started) accepts the token `test-token`. Make a copy of the configuration first and check each source with `repo-doctor forges test` (without `FORGEJO_TOKEN` in the environment):
+
+```sh
+cp ~/.config/repo-doctor/config.toml ~/config.toml.bak
+repo-doctor forges test
+```
+
+prints `✗ forgejo: environment variable FORGEJO_TOKEN is not set` (exit code `1`). Then:
+
+1. **Command:** in the `[[forges]]` table of `forgejo`, replace the line `token_env = "FORGEJO_TOKEN"` with `token_cmd = "printf test-token"`. `repo-doctor forges test` prints `✓ forgejo (forgejo): user nekdo, sees 3 repositories` and a note about the token scope (exit code `0`).
+2. **File:** replace that line with `token_source = "file"`. `repo-doctor forges test` prints `✗ forgejo: the token file of hosting forgejo does not exist`. Create the file:
+
+   ```sh
+   mkdir -p ~/.config/repo-doctor/tokens
+   printf test-token > ~/.config/repo-doctor/tokens/forgejo
+   chmod 644 ~/.config/repo-doctor/tokens/forgejo
+   ```
+
+   With these permissions the test refuses it: `✗ forgejo: the token file has too broad permissions (600 required): …/tokens/forgejo` (with the full path). After `chmod 600 ~/.config/repo-doctor/tokens/forgejo` it prints `✓ forgejo (forgejo): user nekdo, sees 3 repositories`.
+3. **Keyring:** replace the line with `token_source = "keyring"`. Without a running Secret Service (check on the [Tools](Tools) screen: `✗ keyring`) the test prints `✗ forgejo: the keyring is not available: NoKeyringError`. (With a running keyring, in a desktop session, the token comes from there.)
+4. **Saved from the dialog:** put the line back to `token_env = "FORGEJO_TOKEN"`, then start `repo-doctor`, press `2` and `n`, and fill in the **Add hosting** dialog: type `Forgejo`, name `home-forgejo`, address `https://git.example.ts.net`, keep the token source `system keyring (recommended)` and paste `test-token` into the field below it. `Ctrl+S` saves it. Without a keyring the status line says `Hosting home-forgejo saved. T tests the connection.` and a notice says `Keyring unavailable – token saved to a file with 600 permissions` (with the path `…/tokens/home-forgejo`); the **token** column shows `file`, and the configuration gets a `[[forges]]` table with `token_source = "file"`, but no token. Select `home-forgejo` and press `T`: the **connection** column shows `✓ nekdo · 3 repos`. With a running keyring the dialog saves the token there instead.
+5. Quit with `Ctrl+Q`, restore the configuration and remove the token files:
+
+   ```sh
+   cp ~/config.toml.bak ~/.config/repo-doctor/config.toml
+   rm -r ~/.config/repo-doctor/tokens
+   ```
 
 ### Token permissions
 

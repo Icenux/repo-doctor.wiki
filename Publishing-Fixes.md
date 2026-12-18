@@ -44,7 +44,7 @@ The sample repo `shop` already has a pushed fix branch `repo-doctor/fixes-2026-1
 
    ![Publishing fixes of shop: PR 12 open, CI passed with three checks and Merge as the current step](images/publishing-ready.png)
 
-2. Press `v` to switch the table to the **CI progress** view: a job graph with the jobs as boxes. `j` / `k` (or the arrows) select a job, `Enter` expands its steps and `w` opens it on the web. `v` switches back.
+2. Press `v` to switch the table to the **CI progress** view: a job graph with the jobs as boxes. `j` / `k` (or the arrows) select a job and `w` opens it on the web. `v` switches back. The sample host is Forgejo, which reports only the state of each check, so the boxes have no steps and `Enter` changes nothing here; on hosts that report job steps (see [What the CI graph shows on each host](#what-the-ci-graph-shows-on-each-host)) `Enter` expands them.
 
    ![CI progress view of shop with the jobs lint, test and build as boxes](images/publishing-graph.png)
 
@@ -52,7 +52,7 @@ The sample repo `shop` already has a pushed fix branch `repo-doctor/fixes-2026-1
 
    ![Merge PR dialog for PR 12 with CI success, the merge method and the Cancel and Merge buttons](images/merge-confirm.png)
 
-4. `Tab` and `Enter` merge the PR on the host. `Esc` (or **Cancel**) closes the dialog without merging. repo-doctor then reads the PR again to confirm the merge. The sample demo server accepts the merge but keeps reporting the PR as open, so with the sample data the status line says `The host accepted the merge, but the PR is not merged yet: https://git.example.ts.net/nekdo/shop/pulls/12`. On a real host the **4 MERGE** card turns to `✓`.
+4. `Tab` and `Enter` merge the PR on the host. `Esc` (or **Cancel**) closes the dialog without merging. repo-doctor then reads the PR again to confirm the merge. The sample demo server accepts the merge but keeps reporting the PR as open, so with the sample data the status line says `The host accepted the merge, but the PR is not merged yet: https://git.example.ts.net/nekdo/shop/pulls/12` (on a host that really merges it, the **4 MERGE** card turns to `✓`).
 5. After the merge, the **5 SYNC** card offers `7 sync`: pull the default branch and restore the files the fix stopped tracking (see [Cleanup and Sync](Cleanup-and-Sync#sync)).
 
 ## The steps in detail
@@ -66,11 +66,11 @@ Without a finished green CI, merge is not offered.
 | Merge | `M` | merges the PR on the host, **only when CI is green (or there is none)** and the host reports it can be merged; the host gets the head SHA, so the merge fails if the branch changed in the meantime |
 | Local merge | `L` | moves the default branch to the fix branch, **fast-forward only** (no merge commit); works without a remote too |
 | Push default branch | `U` | after a local merge, pushes the default branch (without force) |
-| Carry through | `D` | push, PR and merge after green CI in the background, see [Treatment](Treatment#heal-and-carry-through-d) |
+| Carry through | `D` | push, PR and merge after green CI in the background; the **Finish automatically** dialog (buttons **Cancel** and **Start workflow**) confirms it first, see [Treatment](Treatment#heal-and-carry-through-d) |
 | Reload | `ctrl+r` | reloads the PR and CI state |
 | Web | `w` | opens the PR/MR (in the progress view the job) on the web |
 | View | `v` | table of checks ↔ CI progress (job graph) |
-| Steps | `⏎` | in the progress view: expands the steps of a job |
+| Steps | `⏎` | in the progress view: expands the steps of a job (only on hosts that report steps, not on Gitea/Forgejo) |
 
 Only the fix branch `repo-doctor/fixes-*` can be pushed, and after a local merge the default branch; nothing else. The push uses your SSH key or git credential helper (repo-doctor never hands a token to git). The PR and merge use the host token, which needs write permission (see [Folders and Hosts](Folders-and-Hosts#token-permissions)). The merge method (merge commit, squash, rebase) follows `[publish] merge_method` (see [Configuration](Configuration)).
 
@@ -79,7 +79,7 @@ Only the fix branch `repo-doctor/fixes-*` can be pushed, and after a local merge
 Try it on a fresh fix branch of `proj` (right after the [Treatment](Treatment), before you push it and before [Sync](Cleanup-and-Sync#sync)):
 
 1. Press `L`. A dialog asks to confirm the fast-forward of `main`; press `Tab` and `Enter`. The status line says `main moved to repo-doctor/fixes-<date>. Want to push it? Key U.`
-2. Press `U`. In the sample, `main` of `proj` is one commit behind `origin` (step 1 of [Getting Started](Getting-Started) removed it), so no confirmation dialog opens: repo-doctor refuses right away with **Cannot send** (the status line starts with `!`): `Branch main on origin differs from the local one (it is not an ancestor). Fetch and reconcile it manually – repo-doctor never rewrites history.` With a default branch that is up to date with `origin`, `U` first shows a confirmation dialog (default **Cancel**) and then pushes it.
+2. Press `U`. In the sample, `main` of `proj` is one commit behind `origin` (step 1 of [Getting Started](Getting-Started) removed it), so no confirmation dialog opens: repo-doctor refuses right away with **Cannot send** (the status line starts with `!`): `Branch main on origin differs from the local one (it is not an ancestor). Fetch and reconcile it manually – repo-doctor never rewrites history.` (When the default branch is up to date with `origin`, `U` asks for confirmation instead and pushes it; the sample keeps `main` behind, so it shows the refusal.)
 3. Return `proj` to the sample state, otherwise [Sync](Cleanup-and-Sync#sync) shows it as `diverged` (`main` is now 1 behind and 6 ahead). Quit repo-doctor (`Ctrl+Q`) and run:
 
    ```sh
@@ -93,11 +93,9 @@ If `main` moved after the treatment (for example after Sync), `L` refuses the fa
 
 ## What the CI graph shows on each host
 
-| Host | Graph |
-|---|---|
-| GitHub | jobs of all workflow runs of the commit including steps; dependencies (`needs`) come from the workflow file |
-| GitLab | pipeline jobs, columns are stages |
-| Gitea / Forgejo | a flat list of commit statuses grouped by workflow (the API gives nothing more) |
+With the sample data (a Forgejo host) the graph has one box per commit status, here `lint`, `test` and `build`, grouped by workflow and without steps, because the Gitea/Forgejo API reports nothing more; `Enter` on a box changes nothing.
+
+On GitHub and GitLab the graph is built from the jobs of the CI runs instead (on GitHub with their steps, which `Enter` expands); the sample data has only a Forgejo host.
 
 ## From the command line
 

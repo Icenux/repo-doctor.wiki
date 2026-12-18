@@ -11,7 +11,7 @@ It only reads by default. Anything that changes files, repositories or a host sh
 1. [Installation](Installation): install on Arch Linux, Debian/Ubuntu, Fedora or from a tarball, then verify, update and uninstall.
 2. [Getting Started](Getting-Started): first run, the wizard and your first scan with sample data.
 3. [Basic Usage](Basic-Usage): the screen layout, the overview (triage), moving around, searching and filtering.
-4. [Repo Card](Repo-Card): findings of one repository and the diagnosis of every finding.
+4. [Repo Card](Repo-Card): findings of one repository, the diagnosis and confidence of every finding, hiding a finding and checking whether a leaked token still works.
 5. [Treatment](Treatment): fixing findings on a new branch.
 6. [Publishing Fixes](Publishing-Fixes): push, PR/MR, CI, merge and sync of the fix branch.
 7. [Folders and Hosts](Folders-and-Hosts): which folders are scanned and how to connect a git host.

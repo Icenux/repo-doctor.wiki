@@ -22,12 +22,9 @@ The last line is the **keyring** (Secret Service, e.g. GNOME Keyring or KWallet)
 ## Install a missing tool
 
 1. Select the tool and press `i` (**install selected**), or press `I` (**install all**).
-2. A dialog lists what will be installed and how. Select the confirm button with `Tab` and press `Enter`.
-   - System packages are installed with your distribution's package manager (`apt-get`, `dnf`, `pacman`, `zypper`). The TUI pauses and the command runs visibly in the terminal through `sudo`, so you type your password there. repo-doctor never gets root by itself.
-   - `gitleaks`, where the distribution doesn't ship it (Debian 12, Ubuntu 22.04): the official binary is downloaded to `~/.local/share/repo-doctor/tools` and checked against the SHA-256 recorded in repo-doctor.
-3. The table shows the tool with `✓`.
+2. The **Install tools** dialog lists what will be installed and how; **Cancel** is selected and `Esc` (or **Cancel**) installs nothing. You can open it and cancel it with the sample data, see [See the install dialog when everything is installed](#see-the-install-dialog-when-everything-is-installed).
 
-`u` updates a downloaded binary to the version pinned in repo-doctor and `d` deletes it. System packages are updated and removed with the package manager.
+**Install** (select it with `Tab`, then `Enter`) runs your package manager through `sudo` in the terminal, or downloads `gitleaks` and keeps it only if its SHA-256 matches the one pinned in repo-doctor; for a downloaded tool `u` updates it and `d` deletes it. This changes your system, so the sample data stops at the dialog.
 
 When there is nothing to do, no dialog opens and the status line says why:
 
@@ -37,6 +34,17 @@ When there is nothing to do, no dialog opens and the status line says why:
 | `I` | all tools are installed | `All optional tools are installed.` |
 | `u` | nothing downloaded is outdated | `Downloaded tools are up to date. System ones are updated by the package manager.` |
 | `d` | the selected tool comes from the system | `gitleaks comes from the system – uninstall it with the package manager.` |
+
+### See the install dialog when everything is installed
+
+The dialog opens only for a missing tool. To see it without uninstalling anything, start repo-doctor with a `PATH` in which `gitleaks` is missing:
+
+```sh
+mkdir ~/nogl && for b in /usr/bin/*; do [ "${b##*/}" = gitleaks ] || ln -s "$b" ~/nogl/; done
+PATH="$HOME/nogl:$HOME/.local/bin" repo-doctor
+```
+
+On the Tools screen (`8`) `gitleaks` is now `✗` with source `missing`. Select it and press `i`: the **Install tools** dialog says what would happen, for example `Downloads gitleaks 8.30.1 from GitHub to ~/.local/share/repo-doctor/tools (verifies the SHA-256 pinned in repo-doctor)` (with the full path of your home folder) or, on a distribution that ships it, the package manager command. Press `Esc` (or **Cancel**): nothing is installed. Quit with `Ctrl+Q` and remove the folder with `rm -rf ~/nogl`. `PATH="$HOME/nogl:$HOME/.local/bin" repo-doctor tools` prints `✗ gitleaks      faster and more accurate secret scan` and `Install the missing tools with: repo-doctor tools --install`.
 
 ## From the command line
 
