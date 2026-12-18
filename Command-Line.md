@@ -304,7 +304,7 @@ $ repo-doctor fix ~/projekty/website
 
 ## guard
 
-`repo-doctor guard`. Checks commits about to be pushed for secrets. It is meant for a `pre-push` hook: git passes `REMOTE` (the remote name) and `URL` (the remote URL) as arguments and the range on stdin. See [Security](Security#stop-a-push-that-contains-a-secret).
+`repo-doctor guard`. Checks commits about to be pushed for secrets. It is meant for a `pre-push` hook: git passes `REMOTE` (the remote name) and `URL` (the remote URL) as arguments and the range on stdin. When nothing comes on stdin, as in a hook run by the pre-commit framework, the range is taken from the environment variables `PRE_COMMIT_FROM_REF` and `PRE_COMMIT_TO_REF` that pre-commit sets. See [Security](Security#stop-a-push-that-contains-a-secret).
 
 ```
 Usage: repo-doctor guard [OPTIONS] [remote] [url]

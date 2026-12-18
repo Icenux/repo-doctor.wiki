@@ -32,6 +32,8 @@ An invalid value is reported with the key and the reason, both by `config valida
 | a variable named in `token_env` | a host token, e.g. `FORGEJO_TOKEN` | – |
 | `VISUAL`, `EDITOR` | the editor for `o` when `[ui] editor` is not set | `vi` |
 | `GIT_SSH_COMMAND` | the SSH command for git (otherwise `core.sshCommand`) | – |
+| `PRE_COMMIT_FROM_REF`, `PRE_COMMIT_TO_REF` | the range of commits for `repo-doctor guard` when it runs from the pre-commit framework (set by pre-commit, see [Command Line](Command-Line#guard)) | – |
+| `DISPLAY`, `WAYLAND_DISPLAY` | a graphical session: desktop notifications of the scheduled scan are sent only when one of them is set | – |
 
 The language can also be set once with `--lang cs` or `--lang en` (see [Command Line](Command-Line)).
 

@@ -85,7 +85,7 @@ The search also matches the path, so a word contained in the folder name (for ex
 ### Filter, group and sort
 
 - `alt+1`, `alt+2`, `alt+3` set a minimum severity: `alt+1` shows only repos with a HIGH finding, `alt+2` repos with a MED **or HIGH** finding, `alt+3` repos with any finding (the list then says e.g. `… hidden by the filter “MED and above”`); pressing the same key again turns the filter off; `P` keeps only problem repos. The FILTER box shows which filters are on (`■`).
-- `alt+4` filters by the category of the findings and cycles through **Security** → **Maintenance** → **Git state** → **Hosting** → off. Only repos with a finding of that category stay, the FILTER box shows the category with `■` (e.g. `■ Security  alt+4`) and the list says e.g. `2 repos hidden by the filter “Security”`. With the sample data, **Security** keeps `api`, `proj` and `shop`.
+- `alt+4` filters by the category of the findings and cycles through **Security** → **Maintenance** → **Git state** → **Hosting** → off. Only repos with a finding of that category stay, the FILTER box shows the category with `■` (e.g. `■ Security  alt+4`) and the list says e.g. `2 repos hidden by the filter “Security”`. With the sample data, **Security** keeps `api`, `proj` and `shop`. The command palette (`Ctrl+P`) can set a category directly, without cycling: **Category filter: all**, **Category filter: Security**, **Category filter: Maintenance**, **Category filter: Git state** and **Category filter: Hosting**.
 
   ![Overview with the category filter Security: api, proj and shop stay, the list says 2 repos hidden by the filter Security and the FILTER box shows Security with alt+4](images/category-filter.png)
 
